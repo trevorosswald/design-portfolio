@@ -125,7 +125,7 @@ export default function SwordLogo() {
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null)
   const velocityRef = useRef({ dx: 1.2, dy: 0.8 })
   const [hueRotation, setHueRotation] = useState(0)
-  const animationRef = useRef<number>()
+  const animationRef = useRef<number | undefined>(undefined)
 
   // Calculate sword size based on container (35% of the smaller dimension)
   const swordSize = Math.max(40, Math.min(containerSize.width, containerSize.height) * 0.35)

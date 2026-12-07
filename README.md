@@ -38,3 +38,5 @@ Hosting remains on the existing Vercel project.
 
 Earlier portfolio components, portrait, and project assets remain in the
 repository for future use but are not displayed on the homepage.
+
+Zeller Make links directly to the standalone canvas at https://zeller-make.vercel.app/.

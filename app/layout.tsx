@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
+import { GeistSerifRegular } from 'geist/font/serif/regular'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/geist-mono'
 import './globals.css'
 import './portfolio.css'
 
@@ -14,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={GeistSerifRegular.variable}>
       <body>
         {children}
         <Analytics />

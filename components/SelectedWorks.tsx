@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 import SectionHeader from './SectionHeader'
 import Badge from './Badge'
 import { Project } from '@/types'
@@ -35,8 +36,12 @@ export default function SelectedWorks({ projects }: SelectedWorksProps) {
             {project.coverComponent ? (
               project.coverComponent
             ) : project.imageUrl ? (
-              <img
+              <Image
                 src={project.imageUrl}
+                width={1200}
+                height={800}
+                sizes="(max-width: 640px) 100vw, 640px"
+                unoptimized={/^https?:/.test(project.imageUrl)}
                 alt={`${project.title} screenshot`}
                 className="w-full h-auto object-cover"
               />

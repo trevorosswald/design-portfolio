@@ -2,6 +2,7 @@ export default function Home() {
   return (
     <div className="portfolio">
       <main className="portfolio-bio" aria-label="About Trevor Osswald">
+        <h1 className="sr-only">Trevor Osswald — Product Designer</h1>
         <p>
           Hi, I&apos;m Trevor Osswald. I am a product designer based in Austin,
           Texas, with a growing focus on design engineering.
@@ -20,7 +21,7 @@ export default function Home() {
           design system called{' '}
           <a href="https://www.figma.com/design/KAAWh1heETtlHeEk8txVRc/Loren-Ispem?node-id=30158-276971" target="_blank" rel="noopener noreferrer">Loren Ipsum</a>,
           which I maintain as the foundation for my projects. Built{' '}
-          <a href="https://zeller-make.vercel.app/" target="_blank" rel="noopener noreferrer">Zeller Make</a>,
+          <a href="https://zeller-make.vercel.app/" target="_blank" rel="noopener">Zeller Make</a>,
           a canvas tool for creating shoes in 3D.
         </p>
 

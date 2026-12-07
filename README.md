@@ -39,6 +39,4 @@ Hosting remains on the existing Vercel project.
 Earlier portfolio components, portrait, and project assets remain in the
 repository for future use but are not displayed on the homepage.
 
-The Zellerfeld Studio link opens the standalone `/canvas/` tool. For a local
-preview, set `NEXT_PUBLIC_ZELLERFELD_CANVAS_URL=http://localhost:3008/canvas` in
-`.env.local`; without this override it uses the hosted canvas URL.
+Zeller Make links directly to the standalone canvas at https://zeller-make.vercel.app/.

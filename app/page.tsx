@@ -20,7 +20,7 @@ export default function Home() {
           design system called{' '}
           <a href="https://www.figma.com/design/KAAWh1heETtlHeEk8txVRc/Loren-Ispem?node-id=30158-276971" target="_blank" rel="noopener noreferrer">Loren Ipsum</a>,
           which I maintain as the foundation for my projects. Built{' '}
-          <a href={process.env.NEXT_PUBLIC_ZELLERFELD_CANVAS_URL || 'https://zellerfeld-studio.vercel.app/canvas'} target="_blank" rel="noopener noreferrer">Zellerfeld Studio</a>,
+          <a href="https://zeller-make.vercel.app/" target="_blank" rel="noopener noreferrer">Zeller Make</a>,
           a canvas tool for creating shoes in 3D.
         </p>
 

@@ -7,7 +7,7 @@ import './globals.css'
 import './portfolio.css'
 
 export const metadata: Metadata = {
-  title: 'Trevor Osswald - Product Designer',
+  title: 'Trevor Osswald - Design Engineer',
   description: 'Product designer based in Austin, Texas, with a growing focus on design engineering. Currently at MyCarrier, previously Experian Health and Bushel Powered. Founder of The Sword.',
 }
 
@@ -17,7 +17,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={GeistSerifRegular.variable}>
+    <html lang="en" className={GeistSerifRegular.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"system"}catch(e){}` }} /></head>
       <body>
         {children}
         <Analytics />

@@ -4,6 +4,7 @@ import React from 'react'
 const baseStyles = 'flex items-center justify-center gap-[6px] px-[12px] py-[6px] rounded-[8px] font-medium text-sm leading-5 tracking-[-0.084px] transition-colors duration-150'
 
 const variantStyles = {
+  primary: 'booking-button',
   secondary: 'bg-button-secondary text-icon-primary hover:bg-button-secondary-hover',
   ghost: 'bg-button-ghost text-text-primary hover:bg-button-ghost-hover',
 }
@@ -11,7 +12,7 @@ const variantStyles = {
 const focusStyles = 'focus:outline-none focus-visible:border focus-visible:border-purple-7 focus-visible:shadow-[0px_0px_0px_3px_rgba(190,147,228,0.24)]'
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost'
   children: React.ReactNode
 }
 
@@ -35,7 +36,7 @@ export default function Button({
 
 // LinkButton - for anchor elements styled as buttons
 interface LinkButtonProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
-  variant?: 'secondary' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost'
   disabled?: boolean
   children: React.ReactNode
 }

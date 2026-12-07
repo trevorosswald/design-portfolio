@@ -1,4 +1,5 @@
 import React from 'react'
+import Image from 'next/image'
 
 interface MyCarrierLogoProps {
   size?: number
@@ -10,7 +11,7 @@ export const MyCarrierLogo = ({ size = 16, className }: MyCarrierLogoProps) => {
   const width = (20 / 16) * size
 
   return (
-    <img
+    <Image
       src="/MyCarrier_Logo.svg"
       alt="MyCarrier"
       width={width}

@@ -36,3 +36,23 @@
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
+/* Typography roles; original layout, colors, and link styles retained. */
+:root {
+  --font-portfolio-sans: 'Geist Variable', Helvetica, Arial, sans-serif;
+  --font-portfolio-serif: var(--font-geist-serif-regular), Georgia, serif;
+  --font-portfolio-mono: 'Geist Mono Variable', monospace;
+  --font-inter: 'Geist Variable';
+}
+body { font-family: var(--font-portfolio-sans); }
+.portfolio-bio {
+  font-family: var(--font-portfolio-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.portfolio :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-portfolio-serif);
+  font-weight: 400;
+}
+.portfolio :is(header, footer, .type-detail, code, kbd) { font-family: var(--font-portfolio-mono); }

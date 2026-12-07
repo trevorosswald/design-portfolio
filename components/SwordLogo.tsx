@@ -158,24 +158,26 @@ export default function SwordLogo() {
       }
       
       // Trigger smooth return to center
-      setIsReturning(true)
-      setPosition(getCenteredPosition())
-      setHueRotation(0)
+      const frame = requestAnimationFrame(() => {
+        setIsReturning(true)
+        setPosition(getCenteredPosition())
+        setHueRotation(0)
+      })
       
       // After transition completes, clear returning state
       const timeout = setTimeout(() => {
         setIsReturning(false)
       }, 400)
       
-      return () => clearTimeout(timeout)
+      return () => {
+        cancelAnimationFrame(frame)
+        clearTimeout(timeout)
+      }
     }
 
     // Not hovering - disable transition and start animation from center
-    setIsReturning(false)
-    
-    // Initialize position from center when starting animation
+    // Initialize state in the animation frame that starts the loop.
     const startPos = getCenteredPosition()
-    setPosition(startPos)
 
     const animate = () => {
       if (!containerRef.current) {
@@ -242,7 +244,11 @@ export default function SwordLogo() {
       animationRef.current = requestAnimationFrame(animate)
     }
 
-    animationRef.current = requestAnimationFrame(animate)
+    animationRef.current = requestAnimationFrame(() => {
+      setIsReturning(false)
+      setPosition(startPos)
+      animate()
+    })
 
     return () => {
       if (animationRef.current) {

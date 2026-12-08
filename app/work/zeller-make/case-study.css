@@ -46,8 +46,8 @@
 }
 
 :root { --case-reading-surface:#f8f8f8; --case-drawer-surface:#fff; }
-:root[data-theme='dark'] { --case-reading-surface:#161616; --case-drawer-surface:#1c1c1c; }
-@media(prefers-color-scheme:dark) { :root:not([data-theme='light']) { --case-reading-surface:#161616; --case-drawer-surface:#1c1c1c; } }
+:root[data-theme='dark'] { --case-reading-surface:#212121; --case-drawer-surface:#111; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme='light']) { --case-reading-surface:#212121; --case-drawer-surface:#111; } }
 .project-lightbox[data-case-study='true'] .project-detail-panel { border-right:1px solid var(--portfolio-rule); background:var(--case-drawer-surface); }
 .project-case-content .case-wide-preview { margin-block:48px 64px; }
 .project-case-content figcaption { margin-top:12px; }
@@ -90,3 +90,24 @@
 .case-next-footer .case-next-actions { width:auto; margin:0; }
 .portfolio .case-next-actions .case-next-button { width:auto; gap:16px; opacity:.65; cursor:not-allowed; }
 .portfolio .case-next-actions .case-next-button:disabled:hover { filter:none; --booking-surface:var(--project-button-secondary); --booking-sheen:var(--project-button-sheen); border-color:var(--project-button-border); }
+
+/* Quote Flow: phone stills share the Zeller sequence layout; step headings sit inside a passage. */
+.case-mobile-sequence .quote-preview { aspect-ratio:390/844; border-radius:12px; }
+.case-wide-preview.case-mobile-sequence { width:min(720px,calc(100vw - 64px)); }
+.project-case-content .case-wide-preview.case-mobile-sequence { width:min(720px,100cqw); }
+.case-story .case-passage h3 { margin:40px 0 12px; font:500 14px/20px var(--font-portfolio-sans); letter-spacing:-.084px; color:var(--portfolio-text); }
+.case-story .case-passage h2 + h3 { margin-top:0; }
+.case-story .case-wide-preview + h3 { margin-top:0; }
+.case-story .case-passage figcaption { text-align:center; }
+@media(max-width:700px) {
+ .case-mobile-sequence .quote-preview { flex:0 0 240px; scroll-snap-align:start; }
+ .case-wide-preview.case-mobile-sequence,.project-case-content .case-wide-preview.case-mobile-sequence { width:calc(100vw - 48px); }
+ .project-case-content .case-wide-preview.case-mobile-sequence { width:100cqw; }
+}
+
+/* The light/dark pair. A forced theme ignores the page theme. */
+.portfolio .quote-preview[data-force] img { display:block !important; }
+.portfolio .quote-preview[data-force='light'] { background:#fafafa !important; box-shadow:0 0 0 1px var(--portfolio-rule) !important; }
+.portfolio .quote-preview[data-force='dark'] { background:#161616 !important; box-shadow:none !important; }
+.case-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+@media(max-width:639px) { .case-pair { grid-template-columns:1fr; gap:12px; } }

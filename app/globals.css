@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --portfolio-background: #fff;
+  --portfolio-background: #fafafa;
   --portfolio-text: #000;
   --portfolio-muted: #767676;
   --portfolio-link-underline: rgba(0, 0, 0, 0.18);
@@ -190,7 +190,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --portfolio-background: #161616;
+    --portfolio-background: #212121;
     --portfolio-text: #f2f2f2;
     --portfolio-muted: #999;
     --portfolio-link-underline: rgba(242, 242, 242, 0.22);

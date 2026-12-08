@@ -104,10 +104,3 @@
  .case-wide-preview.case-mobile-sequence,.project-case-content .case-wide-preview.case-mobile-sequence { width:calc(100vw - 48px); }
  .project-case-content .case-wide-preview.case-mobile-sequence { width:100cqw; }
 }
-
-/* The light/dark pair. A forced theme ignores the page theme. */
-.portfolio .quote-preview[data-force] img { display:block !important; }
-.portfolio .quote-preview[data-force='light'] { background:#fafafa !important; box-shadow:0 0 0 1px var(--portfolio-rule) !important; }
-.portfolio .quote-preview[data-force='dark'] { background:#161616 !important; box-shadow:none !important; }
-.case-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-@media(max-width:639px) { .case-pair { grid-template-columns:1fr; gap:12px; } }

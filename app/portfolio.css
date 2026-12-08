@@ -323,3 +323,6 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
   .work-card:hover > .project-preview-slot { transform:scale(1.015); }
 }
 @media(max-width:700px) { .project-lightbox[data-case-study='true'] .project-detail-copy > p { display:none; } }
+/* Dark page: the previews stand on their own, so no shadow softens their edge. */
+:root[data-theme='dark'] :is(.work-card,.zeller-card) > .project-preview-slot { box-shadow:none; }
+@media(prefers-color-scheme:dark) { :root:not([data-theme='light']) :is(.work-card,.zeller-card) > .project-preview-slot { box-shadow:none; } }

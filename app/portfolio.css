@@ -326,3 +326,9 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
 /* Dark page: the previews stand on their own, so no shadow softens their edge. */
 :root[data-theme='dark'] :is(.work-card,.zeller-card) > .project-preview-slot { box-shadow:none; }
 @media(prefers-color-scheme:dark) { :root:not([data-theme='light']) :is(.work-card,.zeller-card) > .project-preview-slot { box-shadow:none; } }
+
+/* Selected-work cards: one edge. The slot is the only rounded, clipped layer;
+   everything inside is square with no backing or ring, so no second colour can fringe at the corners or on the scaled hover edge. */
+:is(.work-card,.zeller-card) > .project-preview-slot { overflow:hidden; isolation:isolate; }
+:is(.work-card,.zeller-card) > .project-preview-slot :is(.quote-motion,.quote-preview,.project-motion,.zeller-preview,video) { border-radius:0; background:transparent; box-shadow:none; }
+:is(.work-card,.zeller-card) > .project-preview-slot img { background:transparent; }

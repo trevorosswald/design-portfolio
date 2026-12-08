@@ -8,6 +8,7 @@ import ZellerMakePreview from './ZellerMakePreview'
 import ZellerMakeStory from './ZellerMakeStory'
 import '../app/work/zeller-make/case-study.css'
 import ProjectMotionPreview, { usePreviewPreferences } from './ProjectMotionPreview'
+import QuoteFlowWork from './QuoteFlowWork'
 
 export default function SelectedWorkPreview() {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -101,7 +102,8 @@ export default function SelectedWorkPreview() {
         <button id="zeller-work" ref={trigger} type="button" className="work-preview zeller-card" aria-label="Explore Zeller Make" aria-haspopup="dialog" aria-expanded={open} aria-controls="zeller-lightbox" data-expanded={open} onPointerDown={prepareAudio} onClick={openProject}>
           <div ref={mountGallery} className="project-preview-slot"><ZellerMakePreview variant="demo" /></div>
         </button>
-        {['MyCarrier', 'Experian', 'Bushel Powered'].map(name => <div className="work-preview blank-canvas" role="img" aria-label={`${name}: coming soon`} key={name}><span className="work-coming-soon">Coming Soon</span></div>)}
+        <QuoteFlowWork />
+        {['Experian', 'Bushel Powered'].map(name => <div className="work-preview blank-canvas" role="img" aria-label={`${name}: coming soon`} key={name}><span className="work-coming-soon">Coming Soon</span></div>)}
       </div>
     </div>
     <dialog ref={dialog} id="zeller-lightbox" className="project-lightbox" data-case-study="true" aria-labelledby="zeller-title" aria-describedby="zeller-description" onClose={() => { if (dialog.current?.open) return; setOpen(false); closing.current = false; trigger.current?.focus({ preventScroll: true }) }} onCancel={event => { event.preventDefault(); void closeProject() }} onClick={event => { if (event.target === event.currentTarget) void closeProject() }}>

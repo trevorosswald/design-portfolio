@@ -56,7 +56,6 @@ export default function SelectedWorkPreview() {
         <Link data-click-sound="handled" id="sword-work" className="work-preview sword-card" href="/work/the-sword" aria-label="Explore The Sword" onClick={rememberCard}>
           <div className="sword-gallery-slot"><SwordPreview /></div>
         </Link>
-        {['Experian', 'Bushel Powered'].map(name => <div className="work-preview blank-canvas" role="img" aria-label={`${name}: coming soon`} key={name}><span className="work-coming-soon">Coming Soon</span></div>)}
       </div>
     </div>
   </>

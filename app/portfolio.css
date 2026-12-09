@@ -104,8 +104,6 @@ body:has(.work-lightbox[open]) { overflow: hidden; }
 .preview-open:focus-visible { outline-offset:-4px!important; }
 @media(prefers-reduced-motion:no-preference) { .portfolio-bio a, .portfolio-bio :is(.intro-company-name, .copy-email-label), .footer-index { transition:background-size 240ms ease; } }
 
-.blank-canvas { display:grid; place-items:center; aspect-ratio:10/7; border-radius:8px; background:var(--portfolio-hover); }
-.work-coming-soon { color:var(--portfolio-secondary); font:400 13px/20px var(--font-portfolio-mono); }
 .experience-list>div { grid-template-columns:96px 1fr; }
 .experience-list dt { white-space:nowrap; }
 .experience-list dd { flex-direction:row; align-items:baseline; flex-wrap:wrap; column-gap:8px; }

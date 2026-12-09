@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import QuoteFlowMotion from './QuoteFlowMotion'
 import QuoteFlowPreview from './QuoteFlowPreview'
 
@@ -11,15 +10,10 @@ function Screen({ variant }: { variant: Parameters<typeof QuoteFlowPreview>[0]['
   </figure>
 }
 
-export default function QuoteFlowStory({ hero, showIntro = true }: { hero?: ReactNode; showIntro?: boolean }) {
-  return <div className="case-story">
-    {showIntro && <header className="case-opening">
-      <h1>MyCarrier Quote Flow</h1>
-      <p>I redesigned how shippers quote, compare, and book LTL freight at MyCarrier, then built the whole flow as a working prototype in the product&rsquo;s own shell and tokens.</p>
-    </header>}
-
+export default function QuoteFlowStory() {
+  return <>
     <figure className="case-wide-preview">
-      {hero ?? <QuoteFlowMotion sizes={wide} priority />}
+      <QuoteFlowMotion sizes={wide} priority />
     </figure>
 
     <section className="case-passage" aria-labelledby="quote-overview-title">
@@ -100,5 +94,5 @@ export default function QuoteFlowStory({ hero, showIntro = true }: { hero?: Reac
       <h2 id="quote-learned-title">What I learned</h2>
       <p>People who use a tool every day notice an added click before anything else. The beta showed that a page can lose no features and still be slower to use. And building the flow in code moved many small decisions earlier, to a point where changing them was still cheap.</p>
     </section>
-  </div>
+  </>
 }

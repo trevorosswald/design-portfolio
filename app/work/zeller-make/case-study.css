@@ -104,3 +104,33 @@
  .case-wide-preview.case-mobile-sequence,.project-case-content .case-wide-preview.case-mobile-sequence { width:calc(100vw - 48px); }
  .project-case-content .case-wide-preview.case-mobile-sequence { width:100cqw; }
 }
+
+.case-reading .case-inline-prototype { display:none; }
+.case-reading { max-width:624px; }
+.case-reading .case-opening p { margin-bottom:12px; color:var(--portfolio-text); }
+@media(prefers-reduced-motion:no-preference) {
+  .case-back-arrow svg { transition:transform 140ms ease-out; }
+  .case-back-arrow:is(:hover,:focus-visible) svg { transform:translateX(-2px); }
+}
+.case-reading [id] { scroll-margin-top:72px; }
+.case-rail { color:var(--portfolio-secondary); font:400 13px/20px var(--font-portfolio-sans); }
+.case-rail-top { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+.case-rail-top .theme-toggle { margin:0; }
+.case-rail .case-rail-prototype { width:fit-content; margin:0; }
+@media(min-width:1000px) and (min-height:520px) and (pointer:fine) {
+  .case-rail { position:fixed; z-index:3; inset:24px auto 24px 8px; width:fit-content; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none; }
+  .case-rail .case-rail-prototype { margin-inline-start:16px; }
+  .case-rail :is(a,button) { pointer-events:auto; }
+  .case-reading .case-wide-preview { max-width:calc(100vw - 288px); }
+}
+@media(max-width:999px), (max-height:519px), (pointer:coarse), (pointer:none) {
+  .case-reading { padding-top:max(12px,env(safe-area-inset-top)); }
+  .case-rail { width:fit-content; margin:0 0 20px -12px; }
+  .case-rail-top > button, .case-rail .case-rail-prototype { display:none; }
+  .case-reading .case-inline-prototype { display:inline-grid; width:fit-content; margin:4px 0 0; }
+  .case-reading .case-inline-prototype .project-action { height:32px; }
+  .case-reading .case-wide-preview { max-width:calc(100vw - 48px); }
+  .case-reading .case-opening + .case-wide-preview { margin-top:24px; }
+}
+a.zeller-card { cursor:pointer; }
+.portfolio-bio a.zeller-card { background-image:none; }

@@ -16,6 +16,6 @@ const previews = {
 export default function ZellerMakePreview({ sizes = '(max-width: 639px) calc(100vw - 48px), 540px', priority = false, variant = 'desktop' }: { sizes?: string; priority?: boolean; variant?: keyof typeof previews }) {
   const preview = previews[variant]
   return <div className="zeller-preview">
-    {(['light', 'dark'] as const).map(theme => <Image key={theme} className={`zeller-${theme}`} src={`/work/zeller-make/${preview.file}-${theme}${preview.suffix}.png`} width={preview.width} height={preview.height} alt={preview.alt} sizes={sizes} unoptimized priority={priority} />)}
+    {(['light', 'dark'] as const).map(theme => <Image key={theme} className={`zeller-${theme}`} src={`/work/zeller-make/${preview.file}-${theme}${preview.suffix}.png`} width={preview.width} height={preview.height} alt={preview.alt} sizes={sizes} priority={priority} />)}
   </div>
 }

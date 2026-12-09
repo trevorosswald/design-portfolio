@@ -1,7 +1,5 @@
-/* Native document navigation enables the shared canvas transition in both directions. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next'
-import PortfolioTheme from '@/components/PortfolioTheme'
+import CaseStudyPage from '@/components/CaseStudyPage'
 import ZellerMakeStory from '@/components/ZellerMakeStory'
 import './case-study.css'
 
@@ -12,10 +10,12 @@ export const metadata: Metadata = {
 }
 
 export default function ZellerMakeCaseStudy() {
-  return <div className="portfolio case-calm">
-    <header className="portfolio-header"><a className="case-return" href="/" aria-label="Back to Portfolio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14" /></svg><span>Back to Portfolio</span></a><PortfolioTheme /></header>
-    <main className="portfolio-bio">
-      <ZellerMakeStory />
-    </main>
-  </div>
+  return <CaseStudyPage
+    title="Zeller Make"
+    description="Zeller Make is a browser-based 3D shoe editor. Creators can drag handles on the shoe to shape its silhouette, fine-tune the fit with sliders, and try different colors."
+    role="I designed the editing controls for desktop and mobile, built them into a working prototype, and handed the source code over to Zellerfeld’s engineering team."
+    prototypeUrl="https://zeller-make.vercel.app/"
+  >
+    <ZellerMakeStory />
+  </CaseStudyPage>
 }

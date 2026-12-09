@@ -1,0 +1,35 @@
+'use client'
+
+import Link from 'next/link'
+import { useLayoutEffect } from 'react'
+import { LinkButton } from './Button'
+import PortfolioTheme from './PortfolioTheme'
+
+import { galleryNavigation } from './galleryNavigation'
+
+export default function CaseReadingTools({ title, prototypeUrl }: { title: string; prototypeUrl: string }) {
+  useLayoutEffect(() => {
+    if (galleryNavigation.position) {
+      history.replaceState({ ...history.state, fromZellerGallery: true }, '')
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+  }, [])
+  return <aside className="case-rail" aria-label={title + ' navigation'}>
+    <div className="case-rail-top">
+      <Link className="theme-toggle case-back-arrow" href="/" onNavigate={event => {
+        if (galleryNavigation.position || history.state?.fromZellerGallery) {
+          event.preventDefault()
+          history.back()
+        }
+      }} aria-label="Back to Selected Work">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m12 19-7-7 7-7M5 12h14" />
+        </svg>
+      </Link>
+      <PortfolioTheme />
+    </div>
+    <div className="project-actions case-rail-prototype">
+      <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">Try Prototype</LinkButton>
+    </div>
+  </aside>
+}

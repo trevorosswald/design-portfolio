@@ -1,7 +1,5 @@
-/* Native document navigation matches the Zeller Make case study. */
-/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from 'next'
-import PortfolioTheme from '@/components/PortfolioTheme'
+import CaseStudyPage from '@/components/CaseStudyPage'
 import QuoteFlowStory from '@/components/QuoteFlowStory'
 import '../zeller-make/case-study.css'
 
@@ -12,10 +10,12 @@ export const metadata: Metadata = {
 }
 
 export default function QuoteFlowCaseStudy() {
-  return <div className="portfolio case-calm">
-    <header className="portfolio-header"><a className="case-return" href="/" aria-label="Back to Portfolio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14" /></svg><span>Back to Portfolio</span></a><PortfolioTheme /></header>
-    <main className="portfolio-bio">
-      <QuoteFlowStory />
-    </main>
-  </div>
+  return <CaseStudyPage
+    title="MyCarrier Quote Flow"
+    description="MyCarrier Quote Flow takes shippers from comparing less-than-truckload freight rates to scheduling a pickup and printing shipping documents."
+    role="I redesigned the four-step flow and built a working prototype with the MyCarrier design system so we could test booking decisions with shippers."
+    prototypeUrl="https://mycarrier-quote-flow.vercel.app/"
+  >
+    <QuoteFlowStory />
+  </CaseStudyPage>
 }

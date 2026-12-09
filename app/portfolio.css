@@ -300,15 +300,6 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
 :root[data-theme="dark"] .project-action-secondary { --project-button-sheen:rgba(255,255,255,.06); --project-button-sheen-hover:rgba(255,255,255,.08); }
 @media(prefers-color-scheme:dark) { :root:not([data-theme="light"]) .project-action-secondary { --project-button-sheen:rgba(255,255,255,.06); --project-button-sheen-hover:rgba(255,255,255,.08); } }
 
-/* Native page transitions connect the same canvas across the two documents. */
-@view-transition { navigation:auto; }
-@media(prefers-reduced-motion:no-preference) {
- .project-lightbox[open] .project-detail-stage > .project-preview-slot, .zeller-card:not([data-expanded="true"]) > .project-preview-slot, .case-wide-preview .project-motion { view-transition-name:zeller-canvas; }
- ::view-transition-group(zeller-canvas) { animation-duration:420ms; animation-timing-function:cubic-bezier(.2,0,0,1); }
- ::view-transition-old(root), ::view-transition-new(root) { animation-duration:180ms; }
-}
-@media(prefers-reduced-motion:reduce) { @view-transition { navigation:none; } }
-
 /* Image-led project cards and case studies (MyCarrier Quote Flow). */
 .work-card { display:block; aspect-ratio:10/7; padding:0; border:0; border-radius:8px; overflow:visible; background:transparent; cursor:zoom-in; }
 .work-card:focus-visible { outline-offset:4px; }

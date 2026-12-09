@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function QuoteFlowCaseStudy() {
   return <CaseStudyPage
+    markdownHref="/work/quote-flow.md"
     title="MyCarrier Quote Flow"
     description="MyCarrier Quote Flow takes shippers from comparing less-than-truckload freight rates to scheduling a pickup and printing shipping documents."
     role="I redesigned the four-step flow and built a working prototype with the MyCarrier design system so we could test booking decisions with shippers."

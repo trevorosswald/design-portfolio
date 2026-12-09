@@ -32,14 +32,19 @@ export default function ProjectMotionPreview({ paused, resumeFromGallery = false
   const [pageVisible, setPageVisible] = useState(true)
   const { theme, mobile } = usePreviewPreferences()
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => { setVisible(entry.isIntersecting); if (entry.isIntersecting) setLoaded(true) }, { threshold: .15 })
+    const observer = new IntersectionObserver(([entry]) => {
+      const inView = entry.intersectionRatio >= .15
+      setVisible(inView)
+      if (inView) setLoaded(true)
+    }, { threshold: .15 })
     if (container.current) observer.observe(container.current)
     const update = () => setPageVisible(!document.hidden)
+    update()
     document.addEventListener('visibilitychange', update)
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update) }
   }, [])
   const shouldPlay = visible && pageVisible && !paused
-  const source = loaded ? `/work/zeller-make/canvas-${theme}-${mobile ? 'mobile' : 'demo'}.mp4` : undefined
+  const source = loaded && !paused ? `/work/zeller-make/canvas-${theme}-${mobile ? 'mobile' : 'demo'}.mp4` : undefined
   useEffect(() => {
     const element = video.current
     if (!element) return

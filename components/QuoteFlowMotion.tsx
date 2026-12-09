@@ -13,9 +13,14 @@ export default function QuoteFlowMotion({ sizes, priority = false }: { sizes?: s
   const [pageVisible, setPageVisible] = useState(true)
   const { theme, mobile, reducedMotion } = usePreviewPreferences()
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => { setVisible(entry.isIntersecting); if (entry.isIntersecting) setLoaded(true) }, { threshold: .15 })
+    const observer = new IntersectionObserver(([entry]) => {
+      const inView = entry.intersectionRatio >= .15
+      setVisible(inView)
+      if (inView) setLoaded(true)
+    }, { threshold: .15 })
     if (container.current) observer.observe(container.current)
     const update = () => setPageVisible(!document.hidden)
+    update()
     document.addEventListener('visibilitychange', update)
     return () => { observer.disconnect(); document.removeEventListener('visibilitychange', update) }
   }, [])

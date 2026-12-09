@@ -1,16 +1,14 @@
 # Trevor Osswald
 
-Design engineer in Austin, Texas, with a background in graphic design and photography. I design and build software for freight, healthcare claims, and grain trading.
+I’m a design engineer in Austin, Texas. Over the past six years, I’ve designed software for moving freight, managing healthcare claims, and trading grain. I work from mockups through code, refining how each product behaves in use.
 
 [Portfolio homepage](/)
 
 ## Selected work
 
-- [Zeller Make](/work/zeller-make) — a browser-based shoe design canvas for Zellerfeld. [Try the canvas](https://zeller-make.vercel.app/).
-- [MyCarrier Quote Flow](/work/quote-flow) — a redesign of how shippers quote, compare, and book less-than-truckload freight. [Try the prototype](https://mycarrier-quote-flow.vercel.app/).
-- [The Sword](/work/the-sword) — designing and shipping a Scripture reader for iPhone.
-
-The case studies have dedicated pages that can be read directly. The homepage also presents them in the Selected Work gallery.
+- [Zeller Make](/work/zeller-make) — a browser-based shoe design canvas for Zellerfeld. [Try the canvas](https://zeller-make.vercel.app/). [Read in Markdown](/work/zeller-make.md).
+- [MyCarrier Quote Flow](/work/quote-flow) — a redesign of how shippers quote, compare, and book less-than-truckload freight. [Try the prototype](https://mycarrier-quote-flow.vercel.app/). [Read in Markdown](/work/quote-flow.md).
+- [The Sword](/work/the-sword) — designing and shipping a Scripture reader for iPhone. [Read in Markdown](/work/the-sword.md).
 
 ## Personal projects
 
@@ -26,6 +24,10 @@ The case studies have dedicated pages that can be read directly. The homepage al
 ## Services
 
 Product design, design systems, prototyping, design engineering, product strategy, and AI workflows.
+
+## Stack
+
+Figma, GitHub, Codex, Claude, Linear, and Vercel.
 
 ## Contact
 

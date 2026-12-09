@@ -6,13 +6,14 @@ import Footer from './Footer'
 type CaseStudyProps = {
   title: string
   description: string
+  markdownHref: string
   role: string
   actionLabel?: string
   prototypeUrl: string
   children: ReactNode
 }
 
-export default function CaseStudyPage({ title, description, role, prototypeUrl, actionLabel = 'Try Prototype', children }: CaseStudyProps) {
+export default function CaseStudyPage({ title, description, role, markdownHref, prototypeUrl, actionLabel = 'Try Prototype', children }: CaseStudyProps) {
   return <div className="portfolio case-calm case-reading">
     <CaseReadingTools title={title} prototypeUrl={prototypeUrl} actionLabel={actionLabel} />
     <main className="portfolio-bio">
@@ -28,6 +29,6 @@ export default function CaseStudyPage({ title, description, role, prototypeUrl, 
         {children}
       </article>
     </main>
-    <Footer />
+    <Footer markdownHref={markdownHref} />
   </div>
 }

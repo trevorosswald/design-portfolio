@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 export default function SwordCaseStudy() {
   return <CaseStudyPage
+    markdownHref="/work/the-sword.md"
     title="The Sword"
     description="The Sword is an iPhone app for reading Scripture and listening to it aloud. Readers can follow a verse word by word or keep listening with the screen locked."
     role="I designed the reader, built the iOS app, and launched it on the App Store."

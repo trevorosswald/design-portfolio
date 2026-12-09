@@ -144,5 +144,3 @@ a.zeller-card { cursor:pointer; }
   .sword-story .sword-feature { grid-template-columns:minmax(0,1fr) 220px; column-gap:40px; }
   .sword-story .sword-feature, .sword-story .sword-feature + .case-passage { margin-top:104px; }
 }
-
-.sword-story-footer { margin-top:32px; }

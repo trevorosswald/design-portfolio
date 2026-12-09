@@ -415,9 +415,12 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
   flex: none;
 }
 .sword-story .sword-hero {
-  width: min(100%, 245px, 30dvh);
+  --phone-gap: clamp(12px, 3vw, 24px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--phone-gap);
+  width: min(100%, calc(490px + var(--phone-gap)), calc(60dvh + var(--phone-gap)));
   margin: 24px auto 48px;
-  transform-origin: top left;
 }
 
 .sword-card:focus-visible { outline-offset: 4px; }

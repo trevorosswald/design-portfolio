@@ -1,5 +1,5 @@
 import SwordFlow from './SwordFlows'
-import SwordPreview from './SwordPreview'
+import SwordPreview, { SwordBooksPreview } from './SwordPreview'
 
 export const swordAppStoreUrl = 'https://apps.apple.com/us/app/id6789375292'
 
@@ -28,7 +28,10 @@ const features = [
 
 export default function SwordStory() {
   return <div className="sword-story">
-    <figure className="sword-hero case-hero-slot"><SwordPreview /></figure>
+    <figure className="sword-hero">
+      <SwordPreview />
+      <SwordBooksPreview />
+    </figure>
     <section className="case-passage">
       <h2>Why I Made The Sword</h2>
       <p>On the first waitlist page, I wrote, “Listen to the Bible without distractions.” I wanted someone to open a passage and press play. They could follow the words on screen or put the phone down and keep listening.</p>
@@ -59,6 +62,5 @@ export default function SwordStory() {
       <p>On my iPhone, Exodus stopped after 1,198 of its 1,213 verses. The audio was fine. I traced the failure to a final period whose timestamp fell past the end of the recording. That one verse could block the whole book.</p>
       <p>In version 1.0.8, I changed how downloads handle trailing punctuation while keeping the checks for spoken words. In testing, all 1,213 verses downloaded and stayed available after I reopened the app.</p>
     </section>
-    <footer className="sword-story-footer"><a href={swordAppStoreUrl}>View The Sword on the App Store</a></footer>
   </div>
 }

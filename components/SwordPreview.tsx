@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import { usePreviewPreferences } from './ProjectMotionPreview'
 
@@ -62,4 +63,12 @@ export default function SwordPreview({ paused = false }: { paused?: boolean }) {
   return <div className="sword-phone"><SwordScreenVideo source={`/work/the-sword/oliver-${theme}.mp4`}
     poster={`/work/the-sword/poster-${theme}.webp`} paused={paused}
     label="The Sword on iPhone, highlighting the words of Psalm 23 during narration" /></div>
+}
+
+export function SwordBooksPreview() {
+  const { theme } = usePreviewPreferences()
+  return <div className="sword-phone">
+    <Image src={`/work/the-sword/flows/${theme}-books.webp`} width={600} height={1304}
+      unoptimized alt="Books drawer showing reading progress beside each book" />
+  </div>
 }

@@ -4,7 +4,6 @@ import { GeistSerifRegular } from 'geist/font/serif/regular'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
 import PortfolioSounds from '@/components/PortfolioSounds'
-import ScrollRail from '@/components/ScrollRail'
 import './globals.css'
 import './portfolio.css'
 
@@ -24,7 +23,6 @@ export default function RootLayout({
       <body id="portfolio-document">
         {children}
         <PortfolioSounds />
-        <ScrollRail />
         <Analytics />
       </body>
     </html>

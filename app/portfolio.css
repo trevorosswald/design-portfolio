@@ -17,7 +17,6 @@
 body { font-family:var(--font-portfolio-sans); }
 .portfolio { width:100%; max-width:464px; min-height:100dvh; margin:0 auto; padding:44px 32px 28px; }
 .portfolio-home {
-  padding-top:clamp(60px, 11svh, 112px);
   --home-column:480px;
   --home-inset:32px;
   max-width:calc(var(--home-column) + 2 * var(--home-inset));
@@ -56,7 +55,7 @@ body { font-family:var(--font-portfolio-sans); }
 @media(max-width:639px) {
  .portfolio { padding:24px 24px 28px; }
  .portfolio-header { margin-bottom:48px; }
- .portfolio-home { --home-inset:24px; padding-top:clamp(36px, 6svh, 52px); }
+ .portfolio-home { --home-inset:24px; }
  .work-gallery { gap:16px; }
  .work-gallery { --preview-width:calc(100vw - 48px); }
 
@@ -357,6 +356,8 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
   to { mask-position:right center; }
 }
 
+html:has(.portfolio-home) { scrollbar-width:none; }
+html:has(.portfolio-home)::-webkit-scrollbar { display:none; }
 .scroll-rail { display:none; }
 @media (min-width:760px) and (min-height:360px) and (pointer:fine) and (forced-colors:none) {
   html:has(.scroll-rail) { scrollbar-width:none; }

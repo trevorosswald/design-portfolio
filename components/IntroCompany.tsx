@@ -3,8 +3,8 @@ import ExperianLogo from './icons/ExperianLogo'
 import MyCarrierLogo from './icons/MyCarrierLogo'
 
 const companies = {
-  MyCarrier: { href: 'https://mycarrier.com/', Logo: MyCarrierLogo },
-  Experian: { href: 'https://experianhealth.com/', Logo: ExperianLogo },
+  MyCarrier: { href: 'https://go.mycarrier.io/', Logo: MyCarrierLogo },
+  Experian: { href: 'https://www.experian.com/healthcare/index', Logo: ExperianLogo },
   Bushel: { href: 'https://bushelpowered.com/', Logo: BushelLogo },
 }
 

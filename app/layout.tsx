@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { GeistSerifRegular } from 'geist/font/serif/regular'
 import '@fontsource-variable/geist'
 import '@fontsource-variable/geist-mono'
+import ScrollRail from '@/components/ScrollRail'
 import './globals.css'
 import './portfolio.css'
 
@@ -19,8 +20,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={GeistSerifRegular.variable} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("portfolio-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:"system"}catch(e){}` }} /></head>
-      <body>
+      <body id="portfolio-document">
         {children}
+        <ScrollRail />
         <Analytics />
       </body>
     </html>

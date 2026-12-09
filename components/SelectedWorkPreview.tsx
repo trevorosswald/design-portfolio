@@ -1,5 +1,7 @@
 'use client'
 
+import ScrollRail from './ScrollRail'
+
 import { prepareAudio, playInterfaceSound } from './interfaceSound'
 import { LinkButton } from './Button'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -138,6 +140,7 @@ export default function SelectedWorkPreview() {
         </aside>
         {open && <div ref={caseRegion} id="zeller-case-content" className="project-case-content" role="region" aria-label="Zeller Make case study" tabIndex={0}><ZellerMakeStory showIntro={false} hero={<div ref={modalSlot} className="project-preview-slot case-hero-slot"><ZellerMakePreview variant="demo" /></div>} /></div>}
       </div>
+      {open && <ScrollRail regionId="zeller-case-content" />}
     </dialog>
     {playerHost && createPortal(<ProjectMotionPreview paused={reducedMotion} />, playerHost)}
   </>

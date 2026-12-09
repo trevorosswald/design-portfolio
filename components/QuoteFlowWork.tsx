@@ -1,5 +1,7 @@
 'use client'
 
+import ScrollRail from './ScrollRail'
+
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { LinkButton } from './Button'
@@ -93,6 +95,7 @@ export default function QuoteFlowWork() {
         </aside>
         {open && <div ref={caseRegion} id="quote-flow-case-content" className="project-case-content" role="region" aria-label="MyCarrier Quote Flow case study" tabIndex={0}><QuoteFlowStory showIntro={false} hero={<div className="project-preview-slot case-hero-slot"><QuoteFlowMotion sizes="(max-width: 639px) calc(100vw - 48px), 880px" /></div>} /></div>}
       </div>
+      {open && <ScrollRail regionId="quote-flow-case-content" />}
     </dialog>
   </>
 }

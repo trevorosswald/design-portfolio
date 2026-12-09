@@ -134,3 +134,15 @@
 }
 a.zeller-card { cursor:pointer; }
 .portfolio-bio a.zeller-card { background-image:none; }
+
+.sword-story { container-type:inline-size; }
+.sword-story p { color:var(--portfolio-text); }
+.sword-story .sword-feature { display:grid; align-items:center; gap:32px; }
+.sword-story .sword-feature, .sword-story .sword-feature + .case-passage { margin-top:80px; }
+.sword-feature-screen { width:min(220px,100%); margin:0 auto; }
+@container (min-width:470px) {
+  .sword-story .sword-feature { grid-template-columns:minmax(0,1fr) 220px; column-gap:40px; }
+  .sword-story .sword-feature, .sword-story .sword-feature + .case-passage { margin-top:104px; }
+}
+
+.sword-story-footer { margin-top:32px; }

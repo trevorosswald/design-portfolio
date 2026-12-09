@@ -7,13 +7,14 @@ type CaseStudyProps = {
   title: string
   description: string
   role: string
+  actionLabel?: string
   prototypeUrl: string
   children: ReactNode
 }
 
-export default function CaseStudyPage({ title, description, role, prototypeUrl, children }: CaseStudyProps) {
+export default function CaseStudyPage({ title, description, role, prototypeUrl, actionLabel = 'Try Prototype', children }: CaseStudyProps) {
   return <div className="portfolio case-calm case-reading">
-    <CaseReadingTools title={title} prototypeUrl={prototypeUrl} />
+    <CaseReadingTools title={title} prototypeUrl={prototypeUrl} actionLabel={actionLabel} />
     <main className="portfolio-bio">
       <article className="case-story">
         <header className="case-opening" id="intro">
@@ -21,7 +22,7 @@ export default function CaseStudyPage({ title, description, role, prototypeUrl, 
           <p>{description}</p>
           <p>{role}</p>
           <div className="project-actions case-inline-prototype">
-            <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">Try Prototype</LinkButton>
+            <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
           </div>
         </header>
         {children}

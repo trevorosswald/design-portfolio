@@ -1,5 +1,6 @@
 'use client'
 
+import SwordPreview from './SwordPreview'
 import Link from 'next/link'
 import { useLayoutEffect, useRef } from 'react'
 import { galleryNavigation } from './galleryNavigation'
@@ -49,6 +50,9 @@ export default function SelectedWorkPreview() {
         </Link>
         <Link id="quote-flow-work" className="work-preview work-card" href="/work/quote-flow" aria-label="Explore MyCarrier Quote Flow" onClick={rememberCard}>
           <div className="project-preview-slot"><QuoteFlowMotion /></div>
+        </Link>
+        <Link id="sword-work" className="work-preview sword-card" href="/work/the-sword" aria-label="Explore The Sword" onClick={rememberCard}>
+          <div className="sword-gallery-slot"><SwordPreview /></div>
         </Link>
         {['Experian', 'Bushel Powered'].map(name => <div className="work-preview blank-canvas" role="img" aria-label={`${name}: coming soon`} key={name}><span className="work-coming-soon">Coming Soon</span></div>)}
       </div>

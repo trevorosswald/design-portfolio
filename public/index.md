@@ -8,8 +8,9 @@ Design engineer in Austin, Texas, with a background in graphic design and photog
 
 - [Zeller Make](/work/zeller-make) — a browser-based shoe design canvas for Zellerfeld. [Try the canvas](https://zeller-make.vercel.app/).
 - [MyCarrier Quote Flow](/work/quote-flow) — a redesign of how shippers quote, compare, and book less-than-truckload freight. [Try the prototype](https://mycarrier-quote-flow.vercel.app/).
+- [The Sword](/work/the-sword) — designing and shipping a Scripture reader for iPhone.
 
-Both case studies have dedicated pages that can be read directly. The homepage also presents them in the Selected Work gallery.
+The case studies have dedicated pages that can be read directly. The homepage also presents them in the Selected Work gallery.
 
 ## Personal projects
 

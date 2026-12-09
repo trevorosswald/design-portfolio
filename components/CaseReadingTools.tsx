@@ -7,7 +7,7 @@ import PortfolioTheme from './PortfolioTheme'
 
 import { galleryNavigation } from './galleryNavigation'
 
-export default function CaseReadingTools({ title, prototypeUrl }: { title: string; prototypeUrl: string }) {
+export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: { title: string; prototypeUrl: string; actionLabel: string }) {
   useLayoutEffect(() => {
     if (galleryNavigation.position) {
       history.replaceState({ ...history.state, fromZellerGallery: true }, '')
@@ -29,7 +29,7 @@ export default function CaseReadingTools({ title, prototypeUrl }: { title: strin
       <PortfolioTheme />
     </div>
     <div className="project-actions case-rail-prototype">
-      <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">Try Prototype</LinkButton>
+      <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
     </div>
   </aside>
 }

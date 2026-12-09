@@ -1,9 +1,10 @@
+import Footer from '@/components/Footer'
 import ProfilePortrait from '@/components/ProfilePortrait'
 import PortfolioTheme from '@/components/PortfolioTheme'
 import SelectedWorkPreview from '@/components/SelectedWorkPreview'
 
 export default function Home() {
-  return <div className="portfolio" id="top">
+  return <div className="portfolio portfolio-home" id="top">
     <header className="portfolio-header">
       <ProfilePortrait />
       <PortfolioTheme />
@@ -45,5 +46,6 @@ export default function Home() {
         <ul className="plain-list contact-list"><li><a href="https://x.com/trevorosswald" target="_blank" rel="noopener noreferrer">X</a></li><li><a href="https://github.com/trevorosswald" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="mailto:trevorosswald@gmail.com">Email</a></li></ul>
       </section>
     </main>
+    <Footer />
   </div>
 }

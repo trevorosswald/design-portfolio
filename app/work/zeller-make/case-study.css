@@ -85,7 +85,7 @@
 }
 
 .case-next-footer { display:flex; align-items:center; justify-content:center; border-top:0; padding-top:0; }
-.portfolio-bio .case-next-label { margin:0; font:500 12px/16px var(--font-portfolio-mono); color:var(--portfolio-secondary); }
+.portfolio-bio .case-next-label { margin:0; font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-secondary); }
 .portfolio-bio .case-next-status { margin:8px 0 0; font:400 12px/18px var(--font-portfolio-sans); color:var(--portfolio-secondary); }
 .case-next-footer .case-next-actions { width:auto; margin:0; }
 .portfolio .case-next-actions .case-next-button { width:auto; gap:16px; opacity:.65; cursor:not-allowed; }

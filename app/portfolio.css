@@ -17,6 +17,7 @@
 body { font-family:var(--font-portfolio-sans); }
 .portfolio { width:100%; max-width:464px; min-height:100dvh; margin:0 auto; padding:44px 32px 28px; }
 .portfolio-home {
+  padding-top:clamp(60px, 11svh, 112px);
   --home-column:480px;
   --home-inset:32px;
   max-width:calc(var(--home-column) + 2 * var(--home-inset));
@@ -35,14 +36,15 @@ body { font-family:var(--font-portfolio-sans); }
 .theme-toggle[aria-pressed='true'] .sun-rays { transform:rotate(45deg) scale(.5); opacity:0; }
 .theme-toggle[aria-pressed='true'] .moon-cutout { transform:translate(-7px,7px); }
 .theme-toggle:hover .theme-glyph { transform:rotate(6deg) scale(1.04); }
-.portfolio-bio { font:400 14px/20px var(--font-portfolio-sans); color:var(--portfolio-secondary); }
+.portfolio-bio { font:400 15px/24px var(--font-portfolio-sans); color:var(--portfolio-secondary); }
 .portfolio-bio p { margin:0 0 24px; }
 .portfolio-bio p:last-child { margin-bottom:0; }
-.portfolio-bio a { color:var(--portfolio-text); text-decoration:none; overflow-wrap:anywhere; background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--portfolio-link-underline),var(--portfolio-link-underline)); background-size:0% 1px,100% 1px; background-position:100% 100%,0 100%; background-repeat:no-repeat; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
-.portfolio-bio a:hover { background-size:100% 1px,100% 1px; background-position:0 100%,0 100%; }
+.portfolio-bio a, .portfolio-bio :is(.intro-company-name, .copy-email-label), .footer-index { color:var(--portfolio-text); text-decoration:none; overflow-wrap:anywhere; background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--portfolio-link-underline),var(--portfolio-link-underline)); background-size:0% 1px,100% 1px; background-position:100% 100%,0 100%; background-repeat:no-repeat; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.portfolio-bio a:hover, .portfolio-bio .intro-company:hover .intro-company-name, .copy-email:is(:hover, :focus-visible) .copy-email-label, .footer-index:is(:hover, :focus-visible) { background-size:100% 1px,100% 1px; background-position:0 100%,0 100%; }
 .portfolio :is(a,button,[tabindex]):focus-visible { outline:2px solid var(--portfolio-text); outline-offset:4px; }
 .portfolio-section { margin-top:64px; }
-.portfolio h2 { font:500 12px/16px var(--font-portfolio-mono); color:var(--portfolio-secondary); margin:0 0 16px; }
+.portfolio h2, .portfolio-footer { font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-secondary); }
+.portfolio h2 { margin:0 0 16px; }
 .section-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
 .section-top h2 { margin:0; }
 .gallery-bleed { position:relative; width:100vw; left:50%; margin-left:-50vw; }
@@ -54,8 +56,7 @@ body { font-family:var(--font-portfolio-sans); }
 @media(max-width:639px) {
  .portfolio { padding:24px 24px 28px; }
  .portfolio-header { margin-bottom:48px; }
- .portfolio-bio { font-size:16px; line-height:24px; }
- .portfolio-home { --home-inset:24px; }
+ .portfolio-home { --home-inset:24px; padding-top:clamp(36px, 6svh, 52px); }
  .work-gallery { gap:16px; }
  .work-gallery { --preview-width:calc(100vw - 48px); }
 
@@ -102,10 +103,10 @@ body:has(.work-lightbox[open]) { overflow: hidden; }
 .portrait-content { width:min(720px,calc(100% - 48px)); }
 .portrait-content .lightbox-header { font:400 14px/1.5 var(--font-portfolio-sans); }
 .preview-open:focus-visible { outline-offset:-4px!important; }
-@media(prefers-reduced-motion:no-preference) { .portfolio-bio a { transition:background-size 240ms ease; } }
+@media(prefers-reduced-motion:no-preference) { .portfolio-bio a, .portfolio-bio :is(.intro-company-name, .copy-email-label), .footer-index { transition:background-size 240ms ease; } }
 
 .blank-canvas { display:grid; place-items:center; aspect-ratio:10/7; border-radius:8px; background:var(--portfolio-hover); }
-.work-coming-soon { color:var(--portfolio-secondary); font:400 12px/18px var(--font-portfolio-mono); }
+.work-coming-soon { color:var(--portfolio-secondary); font:400 13px/20px var(--font-portfolio-mono); }
 .experience-list>div { grid-template-columns:96px 1fr; }
 .experience-list dt { white-space:nowrap; }
 .experience-list dd { flex-direction:row; align-items:baseline; flex-wrap:wrap; column-gap:8px; }
@@ -222,7 +223,7 @@ body:has(.booking-modal[open]) { overflow:hidden; }
 .project-preview-slot { position:relative; width:100%; aspect-ratio:10/7; border-radius:12px; }
 .project-player-host { position:absolute; inset:0; pointer-events:none; }
 .project-detail-stage .project-motion { transform-origin:top left; isolation:isolate; box-shadow:none; }
-.preview-setting { border:0; background:transparent; color:var(--portfolio-secondary); padding:10px 0; font:400 11px/16px var(--font-portfolio-mono); cursor:pointer; }
+.preview-setting { border:0; background:transparent; color:var(--portfolio-secondary); padding:10px 0; font:400 13px/20px var(--font-portfolio-mono); cursor:pointer; }
 .preview-setting:hover { color:var(--portfolio-text); }
 @media(max-width:1000px) {
  .project-lightbox { --drawer-width:300px; }
@@ -253,10 +254,10 @@ body:has(.booking-modal[open]) { overflow:hidden; }
 body:has(.project-lightbox[open]) { overflow:hidden; }
 .case-study { max-width:1024px; }
 .case-study .portfolio-header { max-width:640px; margin-inline:auto; }
-.case-back { color:var(--portfolio-secondary); font:400 12px/16px var(--font-portfolio-mono); text-decoration:none; }
+.case-back { color:var(--portfolio-secondary); font:400 13px/20px var(--font-portfolio-mono); text-decoration:none; }
 .case-back:hover { color:var(--portfolio-text); }
 .case-intro,.case-copy { max-width:640px; margin-inline:auto; }
-.case-eyebrow,.case-draft-note { font:400 12px/18px var(--font-portfolio-mono); color:var(--portfolio-secondary); }
+.case-eyebrow,.case-draft-note { font:400 13px/20px var(--font-portfolio-mono); color:var(--portfolio-secondary); }
 .case-intro h1 { font:400 clamp(40px,6vw,64px)/1.08 var(--font-portfolio-serif); letter-spacing:-.03em; color:var(--portfolio-text); margin:16px 0; }
 .case-intro .case-deck { font-size:20px; line-height:28px; max-width:420px; }
 .case-hero { margin:48px 0; }
@@ -267,13 +268,13 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
 @media(max-width:639px) { .case-hero { margin-block:32px; } }
 
 .case-decision { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:28px 0; padding:24px 0; border-block:1px solid var(--portfolio-rule); }
-.case-decision h3 { font:500 12px/16px var(--font-portfolio-mono); color:var(--portfolio-secondary); margin:0 0 12px; }
+.case-decision h3 { font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-secondary); margin:0 0 12px; }
 .case-decision p { color:var(--portfolio-text); margin:0; }
 .case-mobile-story { display:flex; align-items:center; justify-content:center; gap:48px; margin:56px 0; padding:40px 32px; background:var(--portfolio-hover); border-radius:12px; }
 .case-mobile-capture { width:260px; flex-shrink:0; border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,.12); }
 .case-mobile-capture .zeller-preview { aspect-ratio:390/844; }
 .case-mobile-story figcaption { max-width:250px; font:400 14px/20px var(--font-portfolio-sans); color:var(--portfolio-secondary); }
-.case-mobile-story figcaption span { display:block; margin-bottom:16px; font:500 12px/16px var(--font-portfolio-mono); color:var(--portfolio-text); }
+.case-mobile-story figcaption span { display:block; margin-bottom:16px; font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-text); }
 @media(max-width:639px) { .case-decision { gap:16px; } .case-mobile-story { flex-direction:column; padding:24px 16px; gap:24px; margin:40px 0; } .case-mobile-capture { width:min(260px,100%); } .case-mobile-story figcaption { max-width:100%; } }
 
 .zeller-card > .project-preview-slot { border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04); }
@@ -337,12 +338,9 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
   align-items:center;
   justify-content:space-between;
   gap:12px;
-  color:var(--portfolio-secondary);
-  font:400 13px/20px var(--font-portfolio-sans);
   font-variant-numeric:tabular-nums;
 }
-.footer-index { text-decoration:underline; text-decoration-color:var(--portfolio-link-underline); text-underline-offset:3px; }
-.footer-index:hover { color:var(--portfolio-text); }
+.portfolio-footer .footer-index { color:inherit; }
 
 .footer-clock { display:inline-flex; align-items:center; gap:6px; }
 .footer-horse {
@@ -473,3 +471,45 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
   .sword-gallery-slot { transition:transform 240ms ease; }
   .sword-card:hover .sword-gallery-slot { transform:scale(1.015); }
 }
+
+.portfolio-bio a.intro-company {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  background: none;
+}
+.intro-company-icon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  top: -1px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px light-dark(var(--portfolio-rule), #ffffff1a),
+    0 1px 2px -1px light-dark(transparent, #0008),
+    0 2px 4px light-dark(transparent, #0006);
+}
+.intro-company-icon::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 4px;
+  background: var(--brand-tile);
+}
+.intro-company-icon > :is(img, svg) {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 10px;
+}
+.intro-company-icon[data-company="MyCarrier"] { --brand-tile: #ed7900; }
+.intro-company-icon[data-company="MyCarrier"] img { height: 8px; filter: brightness(0) invert(1); }
+.intro-company-icon[data-company="Experian"] { --brand-tile: #1d4f91; }
+.intro-company-icon[data-company="Bushel"] { --brand-tile: #f2bc23; }
+.intro-company-icon:is([data-company="Experian"], [data-company="Bushel"]) path { fill: white; }
+.copy-email { display:inline-block; padding:0; border:0; background:none; color:var(--portfolio-text); font:inherit; white-space:nowrap; cursor:pointer; }
+.copy-email svg { display:inline-block; margin-left:4px; vertical-align:-1px; }

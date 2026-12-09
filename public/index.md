@@ -1,6 +1,6 @@
 # Trevor Osswald
 
-I’m a design engineer in Austin, Texas. Over the past six years, I’ve designed software for moving freight, managing healthcare claims, and trading grain. I work from mockups through code, refining how each product behaves in use.
+I’m head of design at MyCarrier, where we help shippers compare freight rates and book pickups. Over the past six years, I’ve designed software for moving freight, managing healthcare claims, and trading grain. I work from mockups through code, refining how each product behaves in use.
 
 [Portfolio homepage](/)
 
@@ -17,7 +17,7 @@ I’m a design engineer in Austin, Texas. Over the past six years, I’ve design
 
 ## Experience
 
-- MyCarrier — Product Designer, 2026–present
+- MyCarrier — Head of Design, 2026–present
 - Experian — Product Designer, 2023–2026
 - Bushel Powered — Product Designer, 2021–2023
 

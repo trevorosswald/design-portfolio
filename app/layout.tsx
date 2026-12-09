@@ -10,7 +10,7 @@ import './portfolio.css'
 
 export const metadata: Metadata = {
   title: 'Trevor Osswald',
-  description: 'Product designer based in Austin, Texas, with a growing focus on design engineering. Currently at MyCarrier, previously Experian Health and Bushel Powered. Founder of The Sword.',
+  description: 'Head of design at MyCarrier, based in Austin, Texas. Previously at Experian Health and Bushel Powered. Founder of The Sword.',
 }
 
 export default function RootLayout({

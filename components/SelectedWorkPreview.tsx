@@ -38,7 +38,7 @@ export default function SelectedWorkPreview() {
   }
 
   return <>
-    <div className="section-top"><h2 id="work-title">Selected Work</h2></div>
+    <h2 id="work-title" className="sr-only">Selected Work</h2>
     <div className="gallery-bleed">
       <div ref={gallery} className="work-gallery" tabIndex={0} role="region" aria-label="Selected work. Scroll horizontally to explore.">
         <Link data-click-sound="handled" id="zeller-work" className="work-preview zeller-card" href="/work/zeller-make" aria-label="Explore Zeller Make" onClick={event => {

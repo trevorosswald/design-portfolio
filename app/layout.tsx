@@ -7,7 +7,7 @@ import './globals.css'
 import './portfolio.css'
 
 export const metadata: Metadata = {
-  title: 'Trevor Osswald - Design Engineer',
+  title: 'Trevor Osswald',
   description: 'Product designer based in Austin, Texas, with a growing focus on design engineering. Currently at MyCarrier, previously Experian Health and Bushel Powered. Founder of The Sword.',
 }
 

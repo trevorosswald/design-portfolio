@@ -1,5 +1,5 @@
 import SwordFlow from './SwordFlows'
-import SwordPreview, { SwordBooksPreview } from './SwordPreview'
+import { SwordDuoPreview } from './SwordPreview'
 
 export const swordAppStoreUrl = 'https://apps.apple.com/us/app/id6789375292'
 
@@ -29,8 +29,7 @@ const features = [
 export default function SwordStory() {
   return <div className="sword-story">
     <figure className="sword-hero">
-      <SwordPreview />
-      <SwordBooksPreview />
+      <SwordDuoPreview />
     </figure>
     <section className="case-passage">
       <h2>Why I Made The Sword</h2>

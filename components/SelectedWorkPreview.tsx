@@ -3,6 +3,7 @@
 import SwordPreview from './SwordPreview'
 import Link from 'next/link'
 import { useLayoutEffect, useRef } from 'react'
+import { playInterfaceSound } from './interfaceSound'
 import { galleryNavigation } from './galleryNavigation'
 import ProjectMotionPreview, { usePreviewPreferences } from './ProjectMotionPreview'
 import QuoteFlowMotion from './QuoteFlowMotion'
@@ -26,6 +27,7 @@ export default function SelectedWorkPreview() {
     return () => cancelAnimationFrame(frame)
   }, [])
   function rememberCard(event: MouseEvent<HTMLAnchorElement>) {
+    playInterfaceSound('open')
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false
     galleryNavigation.position = {
       top: window.scrollY, left: gallery.current?.scrollLeft ?? 0,
@@ -39,7 +41,7 @@ export default function SelectedWorkPreview() {
     <div className="section-top"><h2 id="work-title">Selected Work</h2></div>
     <div className="gallery-bleed">
       <div ref={gallery} className="work-gallery" tabIndex={0} role="region" aria-label="Selected work. Scroll horizontally to explore.">
-        <Link id="zeller-work" className="work-preview zeller-card" href="/work/zeller-make" aria-label="Explore Zeller Make" onClick={event => {
+        <Link data-click-sound="handled" id="zeller-work" className="work-preview zeller-card" href="/work/zeller-make" aria-label="Explore Zeller Make" onClick={event => {
           if (!rememberCard(event)) return
           const video = event.currentTarget.querySelector('video')
           if (video?.readyState) {
@@ -48,10 +50,10 @@ export default function SelectedWorkPreview() {
         }}>
           <div className="project-preview-slot"><ProjectMotionPreview paused={reducedMotion} /></div>
         </Link>
-        <Link id="quote-flow-work" className="work-preview work-card" href="/work/quote-flow" aria-label="Explore MyCarrier Quote Flow" onClick={rememberCard}>
+        <Link data-click-sound="handled" id="quote-flow-work" className="work-preview work-card" href="/work/quote-flow" aria-label="Explore MyCarrier Quote Flow" onClick={rememberCard}>
           <div className="project-preview-slot"><QuoteFlowMotion /></div>
         </Link>
-        <Link id="sword-work" className="work-preview sword-card" href="/work/the-sword" aria-label="Explore The Sword" onClick={rememberCard}>
+        <Link data-click-sound="handled" id="sword-work" className="work-preview sword-card" href="/work/the-sword" aria-label="Explore The Sword" onClick={rememberCard}>
           <div className="sword-gallery-slot"><SwordPreview /></div>
         </Link>
         {['Experian', 'Bushel Powered'].map(name => <div className="work-preview blank-canvas" role="img" aria-label={`${name}: coming soon`} key={name}><span className="work-coming-soon">Coming Soon</span></div>)}

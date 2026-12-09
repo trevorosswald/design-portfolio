@@ -415,12 +415,30 @@ body:has(.project-lightbox[open]) { overflow:hidden; }
   flex: none;
 }
 .sword-story .sword-hero {
-  --phone-gap: clamp(12px, 3vw, 24px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--phone-gap);
-  width: min(100%, calc(490px + var(--phone-gap)), calc(60dvh + var(--phone-gap)));
-  margin: 24px auto 48px;
+  width: min(100%, 560px);
+  margin: 32px auto 48px;
+}
+/* Apple's unfolded landscape PNG has a 2853 × 2007 opening at (120, 120). */
+.sword-duo {
+  position: relative;
+  aspect-ratio: 3093 / 2247;
+}
+.sword-duo video {
+  position: absolute;
+  left: calc(100% * 120 / 3093);
+  top: calc(100% * 120 / 2247);
+  width: calc(100% * 2853 / 3093);
+  height: calc(100% * 2007 / 2247);
+  object-fit: cover;
+  border-radius: 5% / 7.1%;
+}
+.sword-duo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/work/the-sword/duo-star-white-frame.png') center / contain no-repeat;
+  filter: grayscale(1) brightness(var(--sword-frame-brightness, 1));
+  pointer-events: none;
 }
 
 .sword-card:focus-visible { outline-offset: 4px; }

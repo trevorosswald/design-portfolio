@@ -1,6 +1,5 @@
 'use client'
 
-import { prepareAudio, playInterfaceSound } from './interfaceSound'
 import { useId, useSyncExternalStore } from 'react'
 
 const key = 'portfolio-theme'
@@ -27,8 +26,7 @@ function subscribe(notify: () => void) {
 export default function PortfolioTheme() {
   const dark = useSyncExternalStore(subscribe, readDark, () => false)
   const maskId = useId()
-  return <button className="theme-toggle" type="button" aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`} aria-pressed={dark} onPointerDown={prepareAudio} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') prepareAudio() }} onClick={() => {
-    playInterfaceSound(dark ? 'open' : 'close')
+  return <button className="theme-toggle" type="button" aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`} aria-pressed={dark} data-click-sound={dark ? 'open' : 'close'} onClick={() => {
     const value = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = value
     try { localStorage.setItem(key, value) } catch { /* Keep the choice for this visit. */ }

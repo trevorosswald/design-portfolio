@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { useLayoutEffect } from 'react'
 import { LinkButton } from './Button'
+import { playInterfaceSound } from './interfaceSound'
 import PortfolioTheme from './PortfolioTheme'
 
-import { galleryNavigation } from './galleryNavigation'
+import { galleryNavigation, galleryReturn } from './galleryNavigation'
 
 export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: { title: string; prototypeUrl: string; actionLabel: string }) {
   useLayoutEffect(() => {
@@ -16,8 +17,10 @@ export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: {
   }, [])
   return <aside className="case-rail" aria-label={title + ' navigation'}>
     <div className="case-rail-top">
-      <Link className="theme-toggle case-back-arrow" href="/" onNavigate={event => {
+      <Link className="theme-toggle case-back-arrow" href="/" data-click-sound="handled" onNavigate={event => {
+        playInterfaceSound('close')
         if (galleryNavigation.position || history.state?.fromZellerGallery) {
+          galleryReturn.sounded = true
           event.preventDefault()
           history.back()
         }

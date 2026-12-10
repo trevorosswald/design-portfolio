@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import { usePreviewPreferences } from './ProjectMotionPreview'
 
-const alt = 'Mainline, the MyCarrier design system site, open on the Table page: a live table with status badges above its code, beside a sidebar of foundations and components'
+const alt = 'Mainline, the MyCarrier design system site, open on the Button page: a live primary button above its code, beside a sidebar of foundations and components'
 
 /** Looping walkthrough of the Mainline docs site, with its opening frame as the still. */
 export default function DesignSystemMotion({ sizes = '(max-width: 639px) calc(100vw - 48px), 540px', priority = false }: { sizes?: string; priority?: boolean }) {

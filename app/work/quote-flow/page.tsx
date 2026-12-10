@@ -14,7 +14,7 @@ export default function QuoteFlowCaseStudy() {
     markdownHref="/work/quote-flow.md"
     title="MyCarrier Quote Flow"
     description="MyCarrier Quote Flow takes shippers from comparing less-than-truckload freight rates to scheduling a pickup and printing shipping documents."
-    role="I redesigned the four-step flow and built a working prototype with the MyCarrier design system so we could test booking decisions with shippers."
+    role="I redesigned and prototyped all four booking steps. The post-booking page is live for every shipper. The first three steps are in development."
     prototypeUrl="https://mycarrier-quote-flow.vercel.app/"
   >
     <QuoteFlowStory />

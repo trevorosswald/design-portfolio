@@ -18,40 +18,39 @@ export default function QuoteFlowStory() {
 
     <section className="case-passage" aria-labelledby="quote-overview-title">
       <h2 id="quote-overview-title">Overview</h2>
-      <p>MyCarrier lets a shipper get live rates from their LTL carriers, compare them, and book a pickup in one place. The quote flow is where that happens, in four steps: describe the freight, compare rates, confirm the details, and print the documents.</p>
-      <p>It is the oldest and busiest part of the product, and it was being rebuilt on a new service. That was the opening to redesign it, not just re-skin it. I was the product designer, working with a product manager and the engineers building the new front end.</p>
+      <p>Warehouse teams use MyCarrier to describe a shipment, compare carrier rates, schedule a pickup, and get shipping documents. As engineers rebuilt this part of the product on a new service, I worked with them and a product manager to redesign the booking experience.</p>
     </section>
 
     <section className="case-passage" aria-labelledby="quote-discovery-title">
       <h2 id="quote-discovery-title">Discovery</h2>
       <p>The people booking are warehouse managers, logistics coordinators, and freight operations staff. Some book once a month and need help with what a freight class is. Others book all day and feel every extra click. Some choose on price, some on the delivery date, and many return to a quote they saved earlier.</p>
-      <p>A state-by-state audit of the existing flow, written with product, showed one problem on each step. Freight was a flat list of rows, though real freight is pallets that hold commodities. A rate&rsquo;s price breakdown opened over the grid, so two rates could not be compared. The confirm step was one long form with the price out of sight. The last step showed the bill of lading and nothing else.</p>
+      <p>The product manager and I reviewed each step together, following a shipment from the first freight entry to the final paperwork. At each step we asked what the shipper needed to see before making the next decision.</p>
     </section>
 
     <section className="case-passage" aria-labelledby="quote-goals-title">
       <h2 id="quote-goals-title">Goals</h2>
-      <p>Keep what the shipper has decided in view at every step. Let rates be compared without losing the grid. Make the rare shipment possible without complicating the common one. Give the moment after booking a clear next step.</p>
+      <p>I wanted shippers to see their choices as they booked and know what to do once a pickup was scheduled.</p>
       <p>How rates are calculated and which carriers return them were out of scope, and the new flow had to match one people relied on every day. So I kept what worked, including the day-by-day rate grid.</p>
     </section>
 
     <section className="case-passage" aria-labelledby="quote-design-title">
       <h2 id="quote-design-title">Design</h2>
       <h3>Quote details</h3>
-      <p>The first step now follows the shape of the freight. Each handling unit has its dimensions and count, and its commodities sit inside it. I designed the hard case first: a hazmat line needs a declaration, and in a flat table those fields broke the columns. Nested in its own commodity, it can look different without changing the pallet next to it.</p>
+      <p>The old form listed every item in a flat table. I grouped items by pallet so a shipper could enter the pallet’s dimensions once, then describe what it held. I started with hazardous freight because it needs an extra declaration. Putting those fields beside the item kept the rest of the table readable.</p>
       <Screen variant="quoteDetails" />
 
       <h3>Compare rates</h3>
-      <p>Delivery dates run across the top and service levels run down the side, so how much sooner for how much more reads along a row. A rate now opens in place with its price breakdown, so the grid stays visible. Carriers that returned nothing are named at the top.</p>
+      <p>Opening a price breakdown used to cover the rate grid. I kept the familiar grid and opened the breakdown within its row. A shipper can scan across delivery dates to see how much more an earlier delivery would cost.</p>
       <Screen variant="compareRates" />
       <p>Choosing a rate became two actions: select, then continue. It costs a click, but selecting is what fills the summary on the right with a running total, the last check before the shipper commits. A list view shows the same rates as rows for people who compare on price alone.</p>
       <Screen variant="rateList" />
 
       <h3>Confirm and schedule</h3>
-      <p>One long form became two columns, closer to a checkout. Shipper and consignee details scroll on the left while the carrier, dates, and total stay pinned on the right. Insurance sits in that summary as a plain choice with its price, and the primary action changed from Dispatch to Schedule Pickup, which is what the shipper is doing.</p>
+      <p>In the old form, the price scrolled out of view. I split the page into two columns so shippers could check addresses on the left while the carrier, dates, and total stayed visible on the right. I also renamed Dispatch to Schedule Pickup to say exactly what the action does.</p>
       <Screen variant="confirm" />
 
       <h3>After booking</h3>
-      <p>The last step confirms the pickup first. The bill of lading moved behind a preview, and each thing people do with it has one button. Below that are a short guide to the next steps and the tools a shipper is likely to need.</p>
+      <p>The old page opened on the bill of lading. I led with the pickup confirmation, then put the shipping documents and a short guide to next steps below it.</p>
       <Screen variant="confirmation" />
 
       <h3>Small screens</h3>
@@ -92,7 +91,7 @@ export default function QuoteFlowStory() {
 
     <section className="case-passage" aria-labelledby="quote-learned-title">
       <h2 id="quote-learned-title">What I learned</h2>
-      <p>People who use a tool every day notice an added click before anything else. The beta showed that a page can lose no features and still be slower to use. And building the flow in code moved many small decisions earlier, to a point where changing them was still cheap.</p>
+      <p>During the beta, shippers noticed right away when it took longer to get their documents. That feedback is why I want to watch the extra click on the rates step. The question is whether seeing the total before continuing is worth that click during a busy booking day.</p>
     </section>
   </>
 }

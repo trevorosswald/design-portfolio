@@ -9,7 +9,7 @@ export default function ZellerMakeStory() {
 
     <section className="case-passage" aria-labelledby="discovery-title">
       <h2 id="discovery-title">Discovery</h2>
-      <p>Studio could identify a problem with a shoe, but fixing it meant leaving for Blender or Rhino, making the correction, and uploading the files again. That handoff was the starting point for the project.</p>
+      <p>In Zellerfeld’s Studio, creators could see where a shoe needed a correction. To make it, they had to open Blender or Rhino, edit the model, and upload the files again.</p>
       <p id="studio-workflow">I worked through the team’s walkthrough, Studio screenshots, and design guidelines to understand where creation could fit into the existing product flow. The aim was to keep the creator close to the shoe and the issue they were resolving, without asking them to learn a separate modeling tool.</p>
     </section>
 

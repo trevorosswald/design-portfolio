@@ -2,13 +2,13 @@
 
 Zeller Make is a browser-based 3D shoe editor. Creators can drag handles on the shoe to shape its silhouette, fine-tune the fit with sliders, and try different colors.
 
-I designed the editing controls for desktop and mobile, built them into a working prototype, and handed the source code over to Zellerfeld’s engineering team.
+I designed and built the editor for desktop and mobile, then delivered the working editor, source code, and developer handoff to Zellerfeld.
 
 [Try Prototype](https://zeller-make.vercel.app/)
 
 ## Discovery
 
-Studio could identify a problem with a shoe, but fixing it meant leaving for Blender or Rhino, making the correction, and uploading the files again. That handoff was the starting point for the project.
+In Zellerfeld’s Studio, creators could see where a shoe needed a correction. To make it, they had to open Blender or Rhino, edit the model, and upload the files again.
 
 I worked through the team’s walkthrough, Studio screenshots, and design guidelines to understand where creation could fit into the existing product flow. The aim was to keep the creator close to the shoe and the issue they were resolving, without asking them to learn a separate modeling tool.
 

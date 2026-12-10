@@ -27,8 +27,8 @@ body { font-family:var(--font-portfolio-sans); }
 .theme-toggle { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:var(--portfolio-text); cursor:pointer; margin-right:-12px; }
 .theme-toggle { position:relative; isolation:isolate; }
 .theme-toggle::before { content:""; position:absolute; inset:7px; border-radius:50%; z-index:-1; }
-.theme-toggle:hover::before { background:var(--portfolio-hover); }
-.theme-toggle:active { transform:scale(.92); }
+.theme-toggle:not(:disabled):hover::before { background:var(--portfolio-hover); }
+.theme-toggle:active:not(:disabled) { transform:scale(.92); }
 .theme-glyph { overflow:visible; }
 .sun-disc,.sun-rays { transform-origin:12px 12px; }
 .theme-toggle[aria-pressed='true'] .sun-disc { transform:scale(1.8); }
@@ -48,6 +48,12 @@ body { font-family:var(--font-portfolio-sans); }
 .section-top h2 { margin:0; }
 .gallery-bleed { position:relative; width:100vw; left:50%; margin-left:-50vw; }
 .work-gallery { --preview-width:540px; --gallery-gutter:max(var(--home-inset),calc((100vw - var(--home-column)) / 2)); display:flex; gap:24px; width:100%; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:var(--gallery-gutter); padding:8px var(--gallery-gutter) 12px; scrollbar-width:none; overscroll-behavior-x:contain; }
+.gallery-controls { display:none; }
+@media (any-pointer:fine) {
+  .gallery-controls { display:flex; width:fit-content; margin-inline-start:-7px; }
+  .gallery-controls .theme-toggle { margin:0; }
+  .gallery-controls button:disabled { opacity:.35; cursor:default; }
+}
 .work-gallery::-webkit-scrollbar { display:none; }
 .work-preview { margin:0; flex:0 0 var(--preview-width); scroll-snap-align:start; }
 
@@ -507,8 +513,5 @@ html:has(.portfolio-home)::-webkit-scrollbar { display:none; }
 }
 .intro-company-icon[data-company="MyCarrier"] { --brand-tile: #ed7900; }
 .intro-company-icon[data-company="MyCarrier"] img { height: 8px; filter: brightness(0) invert(1); }
-.intro-company-icon[data-company="Experian"] { --brand-tile: #1d4f91; }
-.intro-company-icon[data-company="Bushel"] { --brand-tile: #f2bc23; }
-.intro-company-icon:is([data-company="Experian"], [data-company="Bushel"]) path { fill: white; }
 .copy-email { display:inline-block; padding:0; border:0; background:none; color:var(--portfolio-text); font:inherit; white-space:nowrap; cursor:pointer; }
 .copy-email svg { display:inline-block; margin-left:4px; vertical-align:-1px; }

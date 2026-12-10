@@ -6,8 +6,8 @@ I’m head of design at MyCarrier, where we help shippers compare freight rates 
 
 ## Selected work
 
-- [Zeller Make](/work/zeller-make) — a browser-based shoe design canvas for Zellerfeld. [Try the canvas](https://zeller-make.vercel.app/). [Read in Markdown](/work/zeller-make.md).
-- [MyCarrier Quote Flow](/work/quote-flow) — a redesign of how shippers quote, compare, and book less-than-truckload freight. [Try the prototype](https://mycarrier-quote-flow.vercel.app/). [Read in Markdown](/work/quote-flow.md).
+- [Zeller Make](/work/zeller-make) — a browser-based shoe editor I designed, built, and delivered to Zellerfeld with its source code. [Try the canvas](https://zeller-make.vercel.app/). [Read in Markdown](/work/zeller-make.md).
+- [MyCarrier Quote Flow](/work/quote-flow) — a four-step freight booking flow I redesigned and prototyped. The post-booking page is live, and the first three steps are in development. [Try the prototype](https://mycarrier-quote-flow.vercel.app/). [Read in Markdown](/work/quote-flow.md).
 - [The Sword](/work/the-sword) — designing and shipping a Scripture reader for iPhone. [Read in Markdown](/work/the-sword.md).
 
 ## Personal projects

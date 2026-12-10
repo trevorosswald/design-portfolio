@@ -144,3 +144,11 @@ a.zeller-card { cursor:pointer; }
   .sword-story .sword-feature { grid-template-columns:minmax(0,1fr) 220px; column-gap:40px; }
   .sword-story .sword-feature, .sword-story .sword-feature + .case-passage { margin-top:104px; }
 }
+
+/* Design system figures are Figma and docs captures with their own aspect ratios. */
+.system-figure { overflow:hidden; border-radius:8px; background:#fafafa; box-shadow:var(--web-preview-shadow); }
+.system-figure img { display:block; width:100%; height:auto; }
+.case-story .case-passage :is(.case-steps,.case-rules) { margin:0 0 24px; padding-left:20px; color:var(--portfolio-text); }
+.case-story .case-passage :is(.case-steps,.case-rules) li { margin-bottom:8px; padding-left:4px; }
+.case-story .case-passage .case-steps { list-style:decimal; }
+.case-story .case-passage .case-rules { list-style:disc; }

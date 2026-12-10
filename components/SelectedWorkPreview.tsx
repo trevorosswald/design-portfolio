@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { playInterfaceSound } from './interfaceSound'
 import { galleryNavigation } from './galleryNavigation'
 import ProjectMotionPreview, { usePreviewPreferences } from './ProjectMotionPreview'
+import DesignSystemMotion from './DesignSystemMotion'
 import QuoteFlowMotion from './QuoteFlowMotion'
 import type { MouseEvent } from 'react'
 import '../app/work/zeller-make/case-study.css'
@@ -86,6 +87,9 @@ export default function SelectedWorkPreview() {
         </Link>
         <Link data-click-sound="handled" id="quote-flow-work" className="work-preview work-card" href="/work/quote-flow" aria-label="MyCarrier Quote Flow · Comparing rates and booking freight" onClick={rememberCard}>
           <div className="project-preview-slot"><QuoteFlowMotion /></div>
+        </Link>
+        <Link data-click-sound="handled" id="design-system-work" className="work-preview work-card" href="/work/design-system" aria-label="MyCarrier Design System · Components and rules written for people and AI agents" onClick={rememberCard}>
+          <div className="project-preview-slot"><DesignSystemMotion /></div>
         </Link>
         <Link data-click-sound="handled" id="sword-work" className="work-preview sword-card" href="/work/the-sword" aria-label="The Sword · A Scripture reader for iPhone" onClick={rememberCard}>
           <div className="sword-gallery-slot"><SwordPreview /></div>

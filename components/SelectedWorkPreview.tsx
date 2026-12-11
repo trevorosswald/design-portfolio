@@ -20,7 +20,7 @@ export default function SelectedWorkPreview() {
     function restore() {
       if (gallery.current) gallery.current.scrollLeft = saved.left
       window.scrollTo({ top: saved.top, behavior: 'instant' })
-      if (saved.keyboard) document.getElementById(saved.cardId ?? 'zeller-work')?.focus({ preventScroll: true })
+      if (saved.keyboard) document.getElementById(saved.cardId ?? 'quote-flow-work')?.focus({ preventScroll: true })
     }
     restore()
     const frame = requestAnimationFrame(restore)
@@ -76,6 +76,12 @@ export default function SelectedWorkPreview() {
     <h2 id="work-title" className="sr-only">Selected Work</h2>
     <div className="gallery-bleed">
       <div id="work-gallery" ref={gallery} className="work-gallery" tabIndex={0} role="region" aria-label="Selected work. Scroll horizontally to explore.">
+        <Link data-click-sound="handled" id="quote-flow-work" className="work-preview work-card" href="/work/quote-flow" aria-label="MyCarrier Quote Flow · Comparing rates and booking freight" onClick={rememberCard}>
+          <div className="project-preview-slot"><QuoteFlowMotion /></div>
+        </Link>
+        <Link data-click-sound="handled" id="design-system-work" className="work-preview work-card" href="/work/design-system" aria-label="MyCarrier Design System · Components and rules written for people and AI agents" onClick={rememberCard}>
+          <div className="project-preview-slot"><DesignSystemMotion /></div>
+        </Link>
         <Link data-click-sound="handled" id="zeller-work" className="work-preview zeller-card" href="/work/zeller-make" aria-label="Zeller Make · A browser-based shoe editor" onClick={event => {
           if (!rememberCard(event)) return
           const video = event.currentTarget.querySelector('video')
@@ -84,12 +90,6 @@ export default function SelectedWorkPreview() {
           }
         }}>
           <div className="project-preview-slot"><ProjectMotionPreview paused={reducedMotion} /></div>
-        </Link>
-        <Link data-click-sound="handled" id="quote-flow-work" className="work-preview work-card" href="/work/quote-flow" aria-label="MyCarrier Quote Flow · Comparing rates and booking freight" onClick={rememberCard}>
-          <div className="project-preview-slot"><QuoteFlowMotion /></div>
-        </Link>
-        <Link data-click-sound="handled" id="design-system-work" className="work-preview work-card" href="/work/design-system" aria-label="MyCarrier Design System · Components and rules written for people and AI agents" onClick={rememberCard}>
-          <div className="project-preview-slot"><DesignSystemMotion /></div>
         </Link>
         <Link data-click-sound="handled" id="sword-work" className="work-preview sword-card" href="/work/the-sword" aria-label="The Sword · A Scripture reader for iPhone" onClick={rememberCard}>
           <div className="sword-gallery-slot"><SwordPreview /></div>

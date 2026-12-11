@@ -38,6 +38,6 @@ export default function DesignSystemMotion({ sizes = '(max-width: 639px) calc(10
     <div className="quote-preview">
       {(['light', 'dark'] as const).map(mode => <Image key={mode} className={`quote-${mode}`} src={`/work/design-system/card-${mode}.png`} width={2400} height={1680} alt={alt} sizes={sizes} unoptimized priority={priority} />)}
     </div>
-    <video ref={video} src={source} loop muted playsInline preload="none" aria-label="Mainline walkthrough: a table being sorted and its rows selected, the button variants and sizes, and a dropdown being opened" onPlaying={event => { event.currentTarget.dataset.playing = 'true' }} onEmptied={event => { delete event.currentTarget.dataset.playing }} onError={event => { delete event.currentTarget.dataset.playing }} />
+    <video ref={video} src={source} loop muted playsInline preload="none" aria-label="Mainline walkthrough: the button sizes, tabs being switched, options being checked in a multi-select filter, and a tooltip appearing on hover" onPlaying={event => { event.currentTarget.dataset.playing = 'true' }} onEmptied={event => { delete event.currentTarget.dataset.playing }} onError={event => { delete event.currentTarget.dataset.playing }} />
   </div>
 }

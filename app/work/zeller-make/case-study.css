@@ -152,3 +152,11 @@ a.zeller-card { cursor:pointer; }
 .case-story .case-passage :is(.case-steps,.case-rules) li { margin-bottom:8px; padding-left:4px; }
 .case-story .case-passage .case-steps { list-style:decimal; }
 .case-story .case-passage .case-rules { list-style:disc; }
+
+/* Live Mainline examples: the iframe is the figure, sized by the example inside it. */
+.system-live { margin:24px 0 0; }
+.case-story .case-passage .system-live + h3 { margin-top:64px; }
+.case-story .case-passage .system-live + p { margin-top:48px; }
+.case-story .case-passage p + h3 { margin-top:48px; }
+.case-story .case-passage h3.system-title { font:500 13px/20px var(--font-portfolio-mono); letter-spacing:0; color:var(--portfolio-secondary); }
+.system-live iframe { display:block; width:100%; border:0; background:transparent; color-scheme:normal; }

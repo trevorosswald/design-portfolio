@@ -35,25 +35,25 @@ export default function QuoteFlowStory() {
 
     <section className="case-passage" aria-labelledby="quote-design-title">
       <h2 id="quote-design-title">Design</h2>
-      <h3>Quote details</h3>
+      <h3>Quote Details</h3>
       <p>The old form listed every item in a flat table. I grouped items by pallet so a shipper could enter the pallet’s dimensions once, then describe what it held. I started with hazardous freight because it needs an extra declaration. Putting those fields beside the item kept the rest of the table readable.</p>
       <Screen variant="quoteDetails" />
 
-      <h3>Compare rates</h3>
+      <h3>Compare Rates</h3>
       <p>Opening a price breakdown used to cover the rate grid. I kept the familiar grid and opened the breakdown within its row. A shipper can scan across delivery dates to see how much more an earlier delivery would cost.</p>
       <Screen variant="compareRates" />
       <p>Choosing a rate became two actions: select, then continue. It costs a click, but selecting is what fills the summary on the right with a running total, the last check before the shipper commits. A list view shows the same rates as rows for people who compare on price alone.</p>
       <Screen variant="rateList" />
 
-      <h3>Confirm and schedule</h3>
+      <h3>Confirm and Schedule</h3>
       <p>In the old form, the price scrolled out of view. I split the page into two columns so shippers could check addresses on the left while the carrier, dates, and total stayed visible on the right. I also renamed Dispatch to Schedule Pickup to say exactly what the action does.</p>
       <Screen variant="confirm" />
 
-      <h3>After booking</h3>
+      <h3>After Booking</h3>
       <p>The old page opened on the bill of lading. I led with the pickup confirmation, then put the shipping documents and a short guide to next steps below it.</p>
       <Screen variant="confirmation" />
 
-      <h3>Small screens</h3>
+      <h3>Small Screens</h3>
       <p>I designed the tablet and phone layouts with the desktop ones. The pinned summary becomes a bar at the bottom that opens into its own screen, and the rate grid becomes a row of dates above a list.</p>
       <div className="case-wide-preview case-mobile-sequence" role="region" aria-label="Phone screens: comparing rates, quote details, and confirming the shipment" tabIndex={0}>
         <QuoteFlowPreview variant="mobileRates" sizes={phone} />
@@ -70,15 +70,15 @@ export default function QuoteFlowStory() {
 
     <section className="case-passage" aria-labelledby="quote-testing-title">
       <h2 id="quote-testing-title">Testing</h2>
-      <h3>Quote details, with an internal group</h3>
+      <h3>Quote Details, With an Internal Group</h3>
       <p>A small group of colleagues completed all seven tasks and rated all but one easy. The exception was duplicating a handling unit: most clicks missed, because a copy icon alone did not say duplicate. It is now a labelled button with a tooltip. The same study turned Shipment date back into Pickup Date.</p>
       <Screen variant="duplicate" />
 
-      <h3>The full flow, inside the prototype</h3>
+      <h3>The Full Flow, Inside the Prototype</h3>
       <p>I built the study into the prototype: a short scenario, one task per step, each completed by taking the real action. A pilot session found two problems. On the rates step, only the small Select button responded to clicks, so the whole rate became the target. On the confirm step, the one required field left sat inside a collapsed section, so every section is now open.</p>
       <Screen variant="rateSelected" />
 
-      <h3>After booking, with shippers</h3>
+      <h3>After Booking, With Shippers</h3>
       <p>The last step ran as a staged beta with an in-app rating. The clearest complaint was that getting the bill of lading and labels as files took more steps than before. I gave both jobs their own buttons, Download BOL and Generate Labels. Ratings rose through the rest of the beta and the requests to bring the old page back stopped.</p>
       <Screen variant="bookedDocuments" />
     </section>
@@ -90,7 +90,7 @@ export default function QuoteFlowStory() {
     </section>
 
     <section className="case-passage" aria-labelledby="quote-learned-title">
-      <h2 id="quote-learned-title">What I learned</h2>
+      <h2 id="quote-learned-title">What I Learned</h2>
       <p>During the beta, shippers noticed right away when it took longer to get their documents. That feedback is why I want to watch the extra click on the rates step. The question is whether seeing the total before continuing is worth that click during a busy booking day.</p>
     </section>
   </>

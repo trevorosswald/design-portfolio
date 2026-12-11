@@ -1,29 +1,7 @@
-import Image from 'next/image'
-import DesignSystemMotion from './DesignSystemMotion'
-
-const wide = '(max-width: 639px) calc(100vw - 48px), 880px'
-
-const figures = {
-  guide: { file: 'multi-select-guide', width: 1656, height: 1050, alt: 'The Multi-Select Filter guide in Figma: twelve labelled examples covering nothing selected, two selected, text overflow, three selected, all selected, an apply footer, max height, a scrolled list with a hovered row, section headers, loading, typing with filtered results, and no results' },
-  mainline: { file: 'mainline-docs', width: 2400, height: 1680, alt: 'The Mainline documentation site: an overview page with a sidebar of foundations and components, and principles for tokens, accessibility, and design and code parity' },
-  behavior: { file: 'behavior-table', width: 900, height: 620, alt: 'The Behavior section of the Multi-Select Filter guide: a short paragraph of rules above a table that pairs each action, such as Toggle Option, Select All, Arrow Keys, and Esc, with its result' },
-  select: { file: 'select-dropdowns', width: 1320, height: 1199, alt: 'The Select Dropdowns page in Figma: the panel, an open field, an open field with an inside label, and the four row states, above written Behavior, Specs, and Usage sections' },
-} as const
-
-function Figure({ name, caption, priority = false }: { name: keyof typeof figures; caption?: string; priority?: boolean }) {
-  const { file, width, height, alt } = figures[name]
-  return <figure className="case-wide-preview case-supporting-preview">
-    <div className="system-figure"><Image src={`/work/design-system/${file}.png`} width={width} height={height} alt={alt} sizes={wide} unoptimized priority={priority} /></div>
-    {caption && <figcaption>{caption}</figcaption>}
-  </figure>
-}
+import MainlineEmbed from './MainlineEmbed'
 
 export default function DesignSystemStory() {
   return <>
-    <figure className="case-wide-preview">
-      <DesignSystemMotion sizes={wide} priority />
-    </figure>
-
     <section className="case-passage" aria-labelledby="system-overview-title">
       <h2 id="system-overview-title">Overview</h2>
       <p>I lead design at MyCarrier, where I am the only designer. Most of the building here happens through AI, in Figma and in code, and it is not only me doing it. Product managers mock up ideas, I design, and front-end engineers ship, all working from the same components.</p>
@@ -32,13 +10,36 @@ export default function DesignSystemStory() {
 
     <section className="case-passage" aria-labelledby="system-mainline-title">
       <h2 id="system-mainline-title">Mainline</h2>
-      <p>My first answer was to build the system myself. Mainline was a coded component library with its own documentation site, built with AI over a few weeks: tokens, light and dark themes, and each component matched to its Figma original.</p>
+      <p>My first answer was to build the system myself. Mainline is a coded component library with its own documentation site, built with AI over a few weeks: tokens, light and dark themes, and each component matched to its Figma original.</p>
+      <p>Every component started in Figma, where its sizes, colors, and states are set as variables. In code those became tokens with the same names, so a decision made in Figma has exactly one place to land.</p>
+      <p>Nothing in this section is a screenshot. Each example below is the real component, running live from the Mainline site, with the code that produces it underneath. They follow this page&rsquo;s light and dark theme.</p>
+
+      <h3 className="system-title">Buttons</h3>
+      <p>Three sizes, each set by one attribute. Height, padding, and type size all come from tokens, so a button is never sized by hand.</p>
+      <MainlineEmbed name="button" title="Live Mainline buttons with their code" height={395} />
+
+      <h3 className="system-title">Tabs</h3>
+      <p>Click through them. The selected tab is medium weight and the rest are regular. That is a rule from Figma: weight means selected, never hovered.</p>
+      <MainlineEmbed name="tabs" title="Live Mainline tabs with their code" height={407} />
+
+      <h3 className="system-title">Multi-Select Filter</h3>
+      <p>The most involved component in the system. Open it and check a few options. The field shows names for one or two choices and a count for three or more, and Select All shows a dash when only some are chosen.</p>
+      <MainlineEmbed name="multi-select" title="A live Mainline multi-select filter with its code" height={407} />
+
+      <h3 className="system-title">Tooltip</h3>
+      <p>Hover the button. A tooltip is one attribute on any element, and the component works out where to sit.</p>
+      <MainlineEmbed name="tooltip" title="A live Mainline tooltip with its code" height={407} />
+
+      <h3 className="system-title">Skeleton</h3>
+      <p>Placeholders that hold the place of content while it loads, so the layout does not jump when the real thing arrives.</p>
+      <MainlineEmbed name="skeleton" title="Live Mainline loading skeletons with their code" height={407} />
+
+      <p>A drawing can only show one state at a time. The coded version has to answer every question the drawing skips: what happens on hover, what a list looks like while it loads, what the field shows once three options are chosen.</p>
       <p>It worked, and I could prototype on it right away. It also set out to replace the components the product already ran on, and I had built it without the people who would have to adopt it.</p>
-      <Figure name="mainline" caption="Mainline, the coded system I built on my own." />
     </section>
 
     <section className="case-passage" aria-labelledby="system-wall-title">
-      <h2 id="system-wall-title">The wall</h2>
+      <h2 id="system-wall-title">The Wall</h2>
       <p>Engineering was frustrated, and they were right to be. I had gone around them. Meanwhile the front-end team had started their own catalogue of the components that were really in production.</p>
       <p>So I audited theirs against mine. For a meeting with the team I put each production component beside its Figma version: buttons, text fields, chips. Seeing them side by side made the conversation about the gaps, not about whose system it was. Mainline was retired.</p>
     </section>
@@ -50,7 +51,7 @@ export default function DesignSystemStory() {
     </section>
 
     <section className="case-passage" aria-labelledby="system-loop-title">
-      <h2 id="system-loop-title">How it runs</h2>
+      <h2 id="system-loop-title">How It Runs</h2>
       <p>The system is maintained in one long conversation with Claude, connected to the Figma file. Every change follows the same steps.</p>
       <ol className="case-steps">
         <li>Someone notices a problem, often a product manager or me.</li>
@@ -62,15 +63,13 @@ export default function DesignSystemStory() {
       </ol>
       <p>The third step is where the design happens. The AI is fast at auditing and building, and it is often wrong about what is good. Several components took repeated passes before I accepted them.</p>
 
-      <h3>The multi-select filter</h3>
+      <h3 className="system-title">The Multi-Select Filter</h3>
       <p>This one filter took about a hundred messages. Where does Select All sit, and does it scroll with the list? What does the field show once three options are chosen? What happens when the user types? Each answer became a drawn example, so the page now shows every state an engineer or an agent will meet.</p>
-      <Figure name="guide" caption="The Multi-Select Filter guide: twelve drawn examples above its written rules." />
       <p>Some answers became standards. The divider under Select All was briefly a property that could be switched off. It is not a choice, so the property was removed.</p>
-      <Figure name="behavior" caption="Each action and its result, written as a table." />
     </section>
 
     <section className="case-passage" aria-labelledby="system-rules-title">
-      <h2 id="system-rules-title">Rules, not descriptions</h2>
+      <h2 id="system-rules-title">Rules, Not Descriptions</h2>
       <p>Every component page ends in the same three sections: Behavior, Specs, and Usage. They are written as rules that can be followed without asking me.</p>
       <ul className="case-rules">
         <li>Hover never changes font weight, size, or spacing. Medium weight means selected, never hovered.</li>
@@ -79,16 +78,15 @@ export default function DesignSystemStory() {
         <li>Escape clears the search first and closes the panel second.</li>
       </ul>
       <p>The first rule came from a bug. Hovering a row made its label bolder, which made it wider, which moved everything beside it. Written as a rule, the fix applied to lists, selects, and tabs at once.</p>
-      <Figure name="select" caption="Select Dropdowns: the component above, its rules below." />
     </section>
 
     <section className="case-passage" aria-labelledby="system-status-title">
-      <h2 id="system-status-title">Where it stands</h2>
+      <h2 id="system-status-title">Where It Stands</h2>
       <p>The Figma library is in daily use by product, design, and engineering. Playbook is still being built, and the list components documented here are ticketed for front end but not yet in production. Keyboard focus is also missing as a drawn state across the button family.</p>
     </section>
 
     <section className="case-passage" aria-labelledby="system-learned-title">
-      <h2 id="system-learned-title">What I learned</h2>
+      <h2 id="system-learned-title">What I Learned</h2>
       <p>Building alone with AI is fast enough that it is easy to skip the people who have to live with the result. The second system is slower and better because engineering owns half of it.</p>
       <p>Writing for an agent also turned out to be writing for everyone. A rule precise enough for a model to follow is one a new engineer or a product manager can follow too.</p>
     </section>

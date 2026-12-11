@@ -24,25 +24,25 @@ How rates are calculated and which carriers return them were out of scope, and t
 
 ## Design
 
-### Quote details
+### Quote Details
 
 The old form listed every item in a flat table. I grouped items by pallet so a shipper could enter the pallet’s dimensions once, then describe what it held. I started with hazardous freight because it needs an extra declaration. Putting those fields beside the item kept the rest of the table readable.
 
-### Compare rates
+### Compare Rates
 
 Opening a price breakdown used to cover the rate grid. I kept the familiar grid and opened the breakdown within its row. A shipper can scan across delivery dates to see how much more an earlier delivery would cost.
 
 Choosing a rate became two actions: select, then continue. It costs a click, but selecting is what fills the summary on the right with a running total, the last check before the shipper commits. A list view shows the same rates as rows for people who compare on price alone.
 
-### Confirm and schedule
+### Confirm and Schedule
 
 In the old form, the price scrolled out of view. I split the page into two columns so shippers could check addresses on the left while the carrier, dates, and total stayed visible on the right. I also renamed Dispatch to Schedule Pickup to say exactly what the action does.
 
-### After booking
+### After Booking
 
 The old page opened on the bill of lading. I led with the pickup confirmation, then put the shipping documents and a short guide to next steps below it.
 
-### Small screens
+### Small Screens
 
 I designed the tablet and phone layouts with the desktop ones. The pinned summary becomes a bar at the bottom that opens into its own screen, and the rate grid becomes a row of dates above a list.
 
@@ -54,15 +54,15 @@ Building it also settled details that static design skips. Hover never changes f
 
 ## Testing
 
-### Quote details, with an internal group
+### Quote Details, With an Internal Group
 
 A small group of colleagues completed all seven tasks and rated all but one easy. The exception was duplicating a handling unit: most clicks missed, because a copy icon alone did not say duplicate. It is now a labelled button with a tooltip. The same study turned Shipment date back into Pickup Date.
 
-### The full flow, inside the prototype
+### The Full Flow, Inside the Prototype
 
 I built the study into the prototype: a short scenario, one task per step, each completed by taking the real action. A pilot session found two problems. On the rates step, only the small Select button responded to clicks, so the whole rate became the target. On the confirm step, the one required field left sat inside a collapsed section, so every section is now open.
 
-### After booking, with shippers
+### After Booking, With Shippers
 
 The last step ran as a staged beta with an in-app rating. The clearest complaint was that getting the bill of lading and labels as files took more steps than before. I gave both jobs their own buttons, Download BOL and Generate Labels. Ratings rose through the rest of the beta and the requests to bring the old page back stopped.
 
@@ -72,7 +72,7 @@ The last step shipped first, because nothing else depended on it, and is live fo
 
 Two things are still open. The second click on the rates step needs watching once it is live. And the first three steps have been piloted but not yet tested with shippers, so they will go out as a staged beta too.
 
-## What I learned
+## What I Learned
 
 During the beta, shippers noticed right away when it took longer to get their documents. That feedback is why I want to watch the extra click on the rates step. The question is whether seeing the total before continuing is worth that click during a busy booking day.
 

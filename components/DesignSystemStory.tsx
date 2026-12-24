@@ -1,7 +1,11 @@
+import DesignSystemMotion from './DesignSystemMotion'
+import DeviceStage from './DeviceStage'
 import MainlineEmbed from './MainlineEmbed'
 
 export default function DesignSystemStory() {
   return <>
+    <DeviceStage><DesignSystemMotion sizes="(max-width: 639px) calc(100vw - 48px), 880px" priority /></DeviceStage>
+
     <section className="case-passage" aria-labelledby="system-overview-title">
       <h2 id="system-overview-title">Overview</h2>
       <p>I lead design at MyCarrier, where I am the only designer. Most of the building here happens through AI, in Figma and in code, and it is not only me doing it. Product managers mock up ideas, I design, and front-end engineers ship, all working from the same components.</p>

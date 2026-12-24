@@ -1,4 +1,5 @@
 import CaseStudyLink from '@/components/CaseStudyLink'
+import ProjectLink from '@/components/ProjectLink'
 import ExperienceTree from '@/components/ExperienceTree'
 import Footer from '@/components/Footer'
 import PortfolioTheme from '@/components/PortfolioTheme'
@@ -10,8 +11,8 @@ const caseStudies = [
 ]
 
 const personalProjects = [
-  { href: '/work/the-sword', title: 'The Sword', note: 'Audio Bible' },
-  { href: '/work/zeller-make', title: 'Zeller Make', note: '3D Shoe Editor' },
+  { href: 'https://www.thesword.app/', title: 'The Sword', note: 'Audio Bible' },
+  { href: 'https://zeller-make.vercel.app/', title: 'Zeller Make', note: '3D Shoe Editor' },
 ]
 
 export default function Home() {
@@ -41,7 +42,7 @@ export default function Home() {
       <section className="index-section" aria-labelledby="projects-title">
         <h2 id="projects-title">Personal Projects</h2>
         <ul className="index-list">
-          {personalProjects.map(project => <li key={project.href}><CaseStudyLink {...project} /></li>)}
+          {personalProjects.map(project => <li key={project.href}><ProjectLink {...project} /></li>)}
         </ul>
       </section>
     </main>

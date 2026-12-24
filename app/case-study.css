@@ -84,3 +84,33 @@
 .case-story .case-passage p + h3 { margin-top:48px; }
 .case-story .case-passage h3.system-title { font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-dim); }
 .system-live iframe { display:block; width:100%; border:0; background:transparent; color-scheme:normal; }
+
+/* Product screens: a slim device floating on a soft backdrop. */
+:root {
+  --stage-top:light-dark(#f1f1f2,#2a2a2d);
+  --stage-bottom:light-dark(#e3e3e6,#1a1a1c);
+  --device-body:light-dark(#141415,#050505);
+  --device-edge:light-dark(rgb(0 0 0 / 60%),rgb(255 255 255 / 16%));
+  --device-near:light-dark(rgb(0 0 0 / 12%),rgb(0 0 0 / 40%));
+  --device-far:light-dark(rgb(20 20 30 / 28%),rgb(0 0 0 / 70%));
+}
+.device-stage { padding:clamp(14px,4vw,48px); overflow:clip; border-radius:16px; background:linear-gradient(180deg,var(--stage-top),var(--stage-bottom)); }
+.device {
+  --bezel:8px;
+  --corner:18px;
+  padding:var(--bezel);
+  border-radius:var(--corner);
+  background:var(--device-body);
+  box-shadow:0 0 0 1px var(--device-edge),0 2px 4px var(--device-near),0 8px 16px var(--device-near),0 32px 56px -16px var(--device-far);
+}
+.case-wide-preview .device > * { overflow:hidden; border-radius:calc(var(--corner) - var(--bezel)); box-shadow:none; }
+.device-phones { display:grid; grid-template-columns:repeat(3,minmax(0,220px)); justify-content:center; gap:clamp(20px,4vw,40px); }
+.device-phone { --bezel:6px; --corner:34px; }
+.device-phone .quote-preview { aspect-ratio:390/844; }
+@media(max-width:700px) {
+  .device-stage { width:calc(100vw - 24px); }
+  .case-reading .device-stage { max-width:none; }
+  .device { --bezel:4px; --corner:11px; }
+  .device-phones { display:flex; justify-content:flex-start; gap:20px; padding:28px 24px 40px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:24px; overscroll-behavior-x:contain; scrollbar-width:none; }
+  .device-phone { --bezel:6px; --corner:34px; flex:0 0 220px; scroll-snap-align:start; }
+}

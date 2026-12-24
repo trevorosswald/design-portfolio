@@ -17,8 +17,8 @@ I lead design at [MyCarrier](https://go.mycarrier.io/), where we’re making fre
 
 ## Personal Projects
 
-- [The Sword](/work/the-sword) — designing and shipping a Scripture reader for iPhone. [Read in Markdown](/work/the-sword.md).
-- [Zeller Make](/work/zeller-make) — a browser-based shoe editor I designed, built, and delivered to Zellerfeld with its source code. [Try the canvas](https://zeller-make.vercel.app/). [Read in Markdown](/work/zeller-make.md).
+- [The Sword](https://www.thesword.app/) — designing and shipping a Scripture reader for iPhone.
+- [Zeller Make](https://zeller-make.vercel.app/) — a browser-based shoe editor I designed, built, and delivered to Zellerfeld with its source code.
 
 ## Services
 

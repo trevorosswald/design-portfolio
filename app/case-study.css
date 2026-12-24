@@ -85,32 +85,21 @@
 .case-story .case-passage h3.system-title { font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-dim); }
 .system-live iframe { display:block; width:100%; border:0; background:transparent; color-scheme:normal; }
 
-/* Product screens: a slim device floating on a soft backdrop. */
+/* Product screens float on the page: a hairline edge and a soft, layered shadow. */
 :root {
-  --stage-top:light-dark(#f1f1f2,#2a2a2d);
-  --stage-bottom:light-dark(#e3e3e6,#1a1a1c);
-  --device-body:light-dark(#141415,#050505);
-  --device-edge:light-dark(rgb(0 0 0 / 60%),rgb(255 255 255 / 16%));
-  --device-near:light-dark(rgb(0 0 0 / 12%),rgb(0 0 0 / 40%));
-  --device-far:light-dark(rgb(20 20 30 / 28%),rgb(0 0 0 / 70%));
+  --screen-edge:light-dark(rgb(0 0 0 / 7%),rgb(255 255 255 / 10%));
+  --screen-near:light-dark(rgb(0 0 0 / 5%),rgb(0 0 0 / 40%));
+  --screen-far:light-dark(rgb(20 20 30 / 22%),rgb(0 0 0 / 80%));
 }
-.device-stage { padding:clamp(14px,4vw,48px); overflow:clip; border-radius:16px; background:linear-gradient(180deg,var(--stage-top),var(--stage-bottom)); }
-.device {
-  --bezel:8px;
-  --corner:18px;
-  padding:var(--bezel);
-  border-radius:var(--corner);
-  background:var(--device-body);
-  box-shadow:0 0 0 1px var(--device-edge),0 2px 4px var(--device-near),0 8px 16px var(--device-near),0 32px 56px -16px var(--device-far);
+.case-screen > :is(.quote-preview,.quote-motion) {
+  border-radius:14px;
+  box-shadow:0 0 0 1px var(--screen-edge),0 2px 4px var(--screen-near),0 12px 24px -4px var(--screen-near),0 32px 64px -16px var(--screen-far);
 }
-.case-wide-preview .device > * { overflow:hidden; border-radius:calc(var(--corner) - var(--bezel)); box-shadow:none; }
-.device-phones { display:grid; grid-template-columns:repeat(3,minmax(0,220px)); justify-content:center; gap:clamp(20px,4vw,40px); }
-.device-phone { --bezel:6px; --corner:34px; }
-.device-phone .quote-preview { aspect-ratio:390/844; }
+.case-screen .quote-motion .quote-preview { border-radius:inherit; box-shadow:none; }
+.case-screen.case-mobile-sequence { gap:32px; }
+.case-screen.case-mobile-sequence > .quote-preview { border-radius:24px; }
 @media(max-width:700px) {
-  .device-stage { width:calc(100vw - 24px); }
-  .case-reading .device-stage { max-width:none; }
-  .device { --bezel:4px; --corner:11px; }
-  .device-phones { display:flex; justify-content:flex-start; gap:20px; padding:28px 24px 40px; overflow-x:auto; scroll-snap-type:x proximity; scroll-padding-inline:24px; overscroll-behavior-x:contain; scrollbar-width:none; }
-  .device-phone { --bezel:6px; --corner:34px; flex:0 0 220px; scroll-snap-align:start; }
+  .case-screen > :is(.quote-preview,.quote-motion) { border-radius:8px; }
+  /* Room inside the scroller so the shadows are not cut off. */
+  .case-reading .case-screen.case-mobile-sequence { width:100vw; max-width:none; gap:20px; margin-block:32px 16px; padding:24px 24px 64px; scroll-padding-inline:24px; scrollbar-width:none; }
 }

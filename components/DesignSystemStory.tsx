@@ -1,10 +1,9 @@
 import DesignSystemMotion from './DesignSystemMotion'
-import DeviceStage from './DeviceStage'
 import MainlineEmbed from './MainlineEmbed'
 
 export default function DesignSystemStory() {
   return <>
-    <DeviceStage><DesignSystemMotion sizes="(max-width: 639px) calc(100vw - 48px), 880px" priority /></DeviceStage>
+    <figure className="case-wide-preview case-screen"><DesignSystemMotion sizes="(max-width: 639px) calc(100vw - 48px), 880px" priority /></figure>
 
     <section className="case-passage" aria-labelledby="system-overview-title">
       <h2 id="system-overview-title">Overview</h2>

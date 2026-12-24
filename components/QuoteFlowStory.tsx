@@ -1,4 +1,3 @@
-import DeviceStage, { Device } from './DeviceStage'
 import QuoteFlowMotion from './QuoteFlowMotion'
 import QuoteFlowPreview from './QuoteFlowPreview'
 
@@ -6,12 +5,12 @@ const wide = '(max-width: 639px) calc(100vw - 48px), 880px'
 const phone = '(max-width: 700px) 240px, 224px'
 
 function Screen({ variant }: { variant: Parameters<typeof QuoteFlowPreview>[0]['variant'] }) {
-  return <DeviceStage><QuoteFlowPreview variant={variant} sizes={wide} /></DeviceStage>
+  return <figure className="case-wide-preview case-screen"><QuoteFlowPreview variant={variant} sizes={wide} /></figure>
 }
 
 export default function QuoteFlowStory() {
   return <>
-    <DeviceStage><QuoteFlowMotion sizes={wide} priority /></DeviceStage>
+    <figure className="case-wide-preview case-screen"><QuoteFlowMotion sizes={wide} priority /></figure>
 
     <section className="case-passage" aria-labelledby="quote-overview-title">
       <h2 id="quote-overview-title">Overview</h2>
@@ -52,10 +51,10 @@ export default function QuoteFlowStory() {
 
       <h3>Small Screens</h3>
       <p>I designed the tablet and phone layouts with the desktop ones. The pinned summary becomes a bar at the bottom that opens into its own screen, and the rate grid becomes a row of dates above a list.</p>
-      <div className="case-wide-preview device-stage device-phones" role="region" aria-label="Phone screens: comparing rates, quote details, and confirming the shipment" tabIndex={0}>
-        <Device phone><QuoteFlowPreview variant="mobileRates" sizes={phone} /></Device>
-        <Device phone><QuoteFlowPreview variant="mobileSummary" sizes={phone} /></Device>
-        <Device phone><QuoteFlowPreview variant="mobileConfirm" sizes={phone} /></Device>
+      <div className="case-wide-preview case-screen case-mobile-sequence" role="region" aria-label="Phone screens: comparing rates, quote details, and confirming the shipment" tabIndex={0}>
+        <QuoteFlowPreview variant="mobileRates" sizes={phone} />
+        <QuoteFlowPreview variant="mobileSummary" sizes={phone} />
+        <QuoteFlowPreview variant="mobileConfirm" sizes={phone} />
       </div>
     </section>
 

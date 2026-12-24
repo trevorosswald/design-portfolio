@@ -39,7 +39,7 @@ The Markdown copies are written by hand, so update them along with the page.
 ## Styles
 
 - `app/globals.css`: Tailwind, page colors, and base text.
-- `app/portfolio.css`: fonts, themes, the page header, gallery cards, buttons, and footer.
+- `app/portfolio.css`: fonts, themes, the page header, buttons, and footer.
 - `app/home.css`: the homepage rows and experience tree.
 - `app/case-study.css`: the case study reading layout.
 

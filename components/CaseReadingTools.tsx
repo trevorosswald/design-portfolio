@@ -4,15 +4,14 @@ import Link from 'next/link'
 import { useLayoutEffect } from 'react'
 import { LinkButton } from './Button'
 import { playInterfaceSound } from './interfaceSound'
+import { homeNavigation } from './homeNavigation'
 import PortfolioTheme from './PortfolioTheme'
-
-import { galleryNavigation, galleryReturn } from './galleryNavigation'
 
 export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: { title: string; prototypeUrl: string; actionLabel: string }) {
   useLayoutEffect(() => {
     document.documentElement.dataset.entered = 'true'
-    if (galleryNavigation.position) {
-      history.replaceState({ ...history.state, fromZellerGallery: true }, '')
+    if (homeNavigation.openedFromHome) {
+      history.replaceState({ ...history.state, fromHome: true }, '')
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }, [])
@@ -20,8 +19,8 @@ export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: {
     <div className="case-rail-top">
       <Link className="theme-toggle case-back-arrow" href="/" data-click-sound="handled" onNavigate={event => {
         playInterfaceSound('close')
-        if (galleryNavigation.position || history.state?.fromZellerGallery) {
-          galleryReturn.sounded = true
+        if (homeNavigation.openedFromHome || history.state?.fromHome) {
+          homeNavigation.returnSounded = true
           event.preventDefault()
           history.back()
         }

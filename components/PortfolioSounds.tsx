@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { galleryReturn } from './galleryNavigation'
+import { homeNavigation } from './homeNavigation'
 import { usePathname } from 'next/navigation'
 import { playInterfaceSound, prepareAudio } from './interfaceSound'
 
@@ -29,8 +29,8 @@ export default function PortfolioSounds() {
     }
 
     function traversal() {
-      if (galleryReturn.sounded) {
-        galleryReturn.sounded = false
+      if (homeNavigation.returnSounded) {
+        homeNavigation.returnSounded = false
         return
       }
       const next = window.location.pathname

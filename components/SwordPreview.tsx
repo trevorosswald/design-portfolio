@@ -7,10 +7,9 @@ type ScreenVideoProps = {
   source: string
   poster: string
   label: string
-  paused?: boolean
 }
 
-export function SwordScreenVideo({ source, poster, label, paused = false }: ScreenVideoProps) {
+export function SwordScreenVideo({ source, poster, label }: ScreenVideoProps) {
   const video = useRef<HTMLVideoElement>(null)
   const { reducedMotion } = usePreviewPreferences()
 
@@ -27,7 +26,7 @@ export function SwordScreenVideo({ source, poster, label, paused = false }: Scre
 
   useEffect(() => {
     const player = video.current
-    if (!player || reducedMotion || paused) return
+    if (!player || reducedMotion) return
 
     let visible = false
     function syncPlayback() {
@@ -51,17 +50,10 @@ export function SwordScreenVideo({ source, poster, label, paused = false }: Scre
       document.removeEventListener('visibilitychange', syncPlayback)
       player.pause()
     }
-  }, [reducedMotion, paused, source])
+  }, [reducedMotion, source])
 
   return <video ref={video} muted loop playsInline preload="none" poster={poster}
     aria-label={label} />
-}
-
-export default function SwordPreview({ paused = false }: { paused?: boolean }) {
-  const { theme } = usePreviewPreferences()
-  return <div className="sword-phone"><SwordScreenVideo source={`/work/the-sword/oliver-${theme}.mp4`}
-    poster={`/work/the-sword/poster-${theme}.webp`} paused={paused}
-    label="The Sword on iPhone, highlighting the words of Psalm 23 during narration" /></div>
 }
 
 export function SwordDuoPreview() {

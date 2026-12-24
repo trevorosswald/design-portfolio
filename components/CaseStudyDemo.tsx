@@ -4,5 +4,5 @@ import ProjectMotionPreview, { usePreviewPreferences } from './ProjectMotionPrev
 
 export default function CaseStudyDemo() {
   const { reducedMotion } = usePreviewPreferences()
-  return <ProjectMotionPreview paused={reducedMotion} resumeFromGallery />
+  return <ProjectMotionPreview paused={reducedMotion} />
 }

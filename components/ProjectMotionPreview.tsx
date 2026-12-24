@@ -24,7 +24,7 @@ export function usePreviewPreferences() {
   return { theme: value.split(':')[0], reducedMotion: value.split(':')[1] === 'true', mobile: value.split(':')[2] === 'true' }
 }
 
-export default function ProjectMotionPreview({ paused, resumeFromGallery = false }: { paused: boolean; resumeFromGallery?: boolean }) {
+export default function ProjectMotionPreview({ paused }: { paused: boolean }) {
   const container = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const [visible, setVisible] = useState(false)
@@ -53,14 +53,6 @@ export default function ProjectMotionPreview({ paused, resumeFromGallery = false
   }, [shouldPlay, source])
   return <div className="project-motion" ref={container}>
     <ZellerMakePreview variant="demo" />
-    <video ref={video} src={source} loop muted playsInline preload="none" onLoadedMetadata={event => {
-      if (!resumeFromGallery) return
-      try {
-        const saved = sessionStorage.getItem('zeller-preview-position')
-        sessionStorage.removeItem('zeller-preview-position')
-        const position = Number(saved)
-        if (saved !== null && Number.isFinite(position) && position >= 0 && position < event.currentTarget.duration) event.currentTarget.currentTime = position
-      } catch { /* A fresh visit starts at the beginning. */ }
-    }} aria-label="Zeller Make walkthrough: silhouette, top-down shaping, collar, and color in 3D" onPlaying={event => { event.currentTarget.dataset.playing = 'true' }} onEmptied={event => { delete event.currentTarget.dataset.playing }} onError={event => { delete event.currentTarget.dataset.playing }} />
+    <video ref={video} src={source} loop muted playsInline preload="none" aria-label="Zeller Make walkthrough: silhouette, top-down shaping, collar, and color in 3D" onPlaying={event => { event.currentTarget.dataset.playing = 'true' }} onEmptied={event => { delete event.currentTarget.dataset.playing }} onError={event => { delete event.currentTarget.dataset.playing }} />
   </div>
 }

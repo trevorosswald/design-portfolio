@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import SwordStory, { swordAppStoreUrl } from '@/components/SwordStory'
-import '../zeller-make/case-study.css'
 
 export const metadata: Metadata = {
   title: 'The Sword — Trevor Osswald',

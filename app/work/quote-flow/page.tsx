@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import CaseStudyPage from '@/components/CaseStudyPage'
 import QuoteFlowStory from '@/components/QuoteFlowStory'
-import '../zeller-make/case-study.css'
 
 export const metadata: Metadata = {
   title: 'MyCarrier Quote Flow — Trevor Osswald',

@@ -9,7 +9,6 @@ import ProjectMotionPreview, { usePreviewPreferences } from './ProjectMotionPrev
 import DesignSystemMotion from './DesignSystemMotion'
 import QuoteFlowMotion from './QuoteFlowMotion'
 import type { MouseEvent } from 'react'
-import '../app/work/zeller-make/case-study.css'
 
 export default function SelectedWorkPreview() {
   const { reducedMotion } = usePreviewPreferences()

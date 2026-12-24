@@ -23,7 +23,7 @@ export default function CaseStudyPage({ title, description, role, markdownHref, 
           <p>{description}</p>
           <p>{role}</p>
           <div className="project-actions case-inline-prototype">
-            <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
+            <LinkButton className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
           </div>
         </header>
         {children}

@@ -1,13 +1,8 @@
 # Trevor Osswald — Design Portfolio
 
-A single-page portfolio built with Next.js, React, and TypeScript. The page uses
-the original live site's narrow, left-aligned text column with five short
-paragraphs covering Trevor's background, career, projects, education, and contact
-information. The biography is written in first person, with no separate name
-header or updated footer.
-
-Typography is 14px Helvetica with a 20px line height. Links have faint underlines,
-and light and dark appearance follow the system setting automatically.
+A design portfolio built with Next.js (App Router), React, TypeScript, and
+Tailwind CSS. The homepage has a short introduction and a horizontal gallery of
+selected work. Each gallery card opens a case study.
 
 ## Development
 
@@ -18,7 +13,7 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000).
 
-## Validation and production
+## Validation and Production
 
 ```bash
 npm run lint
@@ -26,17 +21,33 @@ npm run build
 npm start
 ```
 
-## Editing the portfolio
+`npm run build` runs the linter first. The site is hosted on Vercel.
 
-- `app/page.tsx` contains the biography and inline project/contact links.
-- `app/portfolio.css` contains the page layout and link styling.
-- `app/globals.css` contains global typography, system themes, and retained project-cover tokens.
-- `app/layout.tsx` contains the page metadata and existing Visitors analytics.
+## Pages
 
-External website links open in a new tab. Email opens the visitor's mail app.
-Hosting remains on the existing Vercel project.
+| Route | Page | Story | Markdown copy |
+| --- | --- | --- | --- |
+| `/` | `app/page.tsx` | `components/SelectedWorkPreview.tsx` (gallery) | `public/index.md` |
+| `/work/quote-flow` | `app/work/quote-flow/page.tsx` | `components/QuoteFlowStory.tsx` | `public/work/quote-flow.md` |
+| `/work/design-system` | `app/work/design-system/page.tsx` | `components/DesignSystemStory.tsx` | `public/work/design-system.md` |
+| `/work/zeller-make` | `app/work/zeller-make/page.tsx` | `components/ZellerMakeStory.tsx` | `public/work/zeller-make.md` |
+| `/work/the-sword` | `app/work/the-sword/page.tsx` | `components/SwordStory.tsx` | `public/work/the-sword.md` |
 
-Earlier portfolio components, portrait, and project assets remain in the
-repository for future use but are not displayed on the homepage.
+The Markdown copies are written by hand, so update them along with the page.
+`components/CaseStudyPage.tsx` is the shared layout for every case study.
 
-Zeller Make links directly to the standalone canvas at https://zeller-make.vercel.app/.
+## Styles
+
+- `app/globals.css`: Tailwind, page colors, and base text.
+- `app/portfolio.css`: fonts, themes, the homepage, gallery cards, buttons, and footer.
+- `app/case-study.css`: the case study reading layout.
+
+Type is set in Geist, with Geist Mono for section titles. Headings use Title
+Case. Light and dark follow the system setting until the visitor uses the theme
+toggle.
+
+## Media
+
+Images and videos live in `public/work/<project>/`, usually as a light and a dark
+version. Many file names are assembled in code from the theme, so searching for a
+full file name may not find where it is used.

@@ -32,7 +32,7 @@ export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: {
       <PortfolioTheme />
     </div>
     <div className="project-actions case-rail-prototype">
-      <LinkButton variant="primary" className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
+      <LinkButton className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
     </div>
   </aside>
 }

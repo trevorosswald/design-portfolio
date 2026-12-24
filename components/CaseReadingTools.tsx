@@ -10,6 +10,7 @@ import { galleryNavigation, galleryReturn } from './galleryNavigation'
 
 export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: { title: string; prototypeUrl: string; actionLabel: string }) {
   useLayoutEffect(() => {
+    document.documentElement.dataset.entered = 'true'
     if (galleryNavigation.position) {
       history.replaceState({ ...history.state, fromZellerGallery: true }, '')
       window.scrollTo({ top: 0, behavior: 'instant' })
@@ -24,7 +25,7 @@ export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: {
           event.preventDefault()
           history.back()
         }
-      }} aria-label="Back to Selected Work">
+      }} aria-label="Back to homepage">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m12 19-7-7 7-7M5 12h14" />
         </svg>

@@ -10,9 +10,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --portfolio-background: #212121;
-    --portfolio-text: #f2f2f2;
-    --portfolio-link-underline: rgba(242, 242, 242, 0.22);
+    --portfolio-background: #0f0f0f;
+    --portfolio-text: #ededed;
+    --portfolio-link-underline: rgba(237, 237, 237, 0.22);
   }
 }
 

@@ -6,10 +6,11 @@ import PortfolioSounds from '@/components/PortfolioSounds'
 import './globals.css'
 import './portfolio.css'
 import './case-study.css'
+import './home.css'
 
 export const metadata: Metadata = {
   title: 'Trevor Osswald',
-  description: 'Head of design at MyCarrier, based in Austin, Texas. Previously at Experian Health and Bushel Powered. Founder of The Sword.',
+  description: 'Lead product designer at MyCarrier, based in Austin, Texas. Previously at Experian Health and Bushel Powered. Founder of The Sword.',
 }
 
 export default function RootLayout({

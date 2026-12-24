@@ -1,0 +1,53 @@
+/* The homepage index: a short bio, then sections of quiet rows. */
+.portfolio-home { --row-height:32px; padding-top:96px; }
+.portfolio-home .portfolio-header { height:28px; margin-bottom:24px; }
+.portfolio-home .identity, .portfolio-home .identity img { width:28px; height:28px; }
+.portfolio-home .portfolio-bio { font:400 var(--type-index) var(--font-portfolio-sans); }
+.portfolio-home .intro-section p { margin:0; }
+.intro-name { margin:0 0 8px; font:400 var(--type-index) var(--font-portfolio-sans); color:var(--portfolio-text); }
+.index-section { margin-top:36px; }
+.portfolio .index-section h2 { margin-bottom:4px; color:var(--portfolio-secondary); font:400 var(--type-index) var(--font-portfolio-sans); }
+.portfolio-home .portfolio-footer { margin-top:72px; }
+.index-section ul { margin:0; padding:0; list-style:none; }
+
+.index-row { display:flex; align-items:center; gap:10px; height:var(--row-height); margin-inline:-8px; padding-inline:8px; border-radius:6px; white-space:nowrap; }
+.row-title { flex-shrink:0; color:var(--portfolio-text); }
+.row-note { min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--portfolio-dim); }
+.row-meta { flex-shrink:0; margin-left:auto; color:var(--portfolio-dim); font-variant-numeric:tabular-nums; }
+.portfolio-bio a.index-row { background-image:none; }
+@media (hover:hover) { :is(a.index-row,.tree-folder):hover { background-color:var(--portfolio-hover); } }
+.portfolio-bio a.index-row:focus-visible { outline-offset:-2px; }
+
+/* Experience: year folders that open and close, joined by connector lines. */
+.tree-branch { --line:color-mix(in srgb,var(--portfolio-text) 18%,transparent); display:flow-root; position:relative; padding-left:24px; }
+.tree-branch::before { content:''; position:absolute; left:7px; top:0; bottom:0; width:1px; background:var(--line); }
+.tree-branch:last-child::before { bottom:auto; height:calc(var(--row-height) / 2); }
+.tree-branch::after { content:''; position:absolute; left:8px; top:calc(var(--row-height) / 2 - 1px); width:8px; height:1px; background:var(--line); }
+.tree-folder { display:flex; align-items:center; gap:8px; width:fit-content; height:24px; margin:4px 0 4px -6px; padding:0 8px 0 6px; border:0; border-radius:6px; background:none; color:var(--portfolio-dim); font:inherit; font-variant-numeric:tabular-nums; cursor:pointer; }
+.tree-folder:is(:hover,[aria-expanded='true']) { color:var(--portfolio-text); }
+.portfolio .tree-folder:focus-visible { outline-offset:0; }
+.tree-panel { display:grid; grid-template-rows:0fr; margin-right:-8px; }
+.tree-panel[data-open='true'] { grid-template-rows:1fr; }
+.tree-panel > ul { min-height:0; overflow:hidden; padding-right:8px; }
+.tree-panel > ul > li { opacity:0; }
+.tree-panel[data-open='true'] > ul > li { opacity:1; }
+@media (prefers-reduced-motion:no-preference) {
+  .tree-folder { transition:color 200ms ease; }
+  .tree-panel { transition:grid-template-rows 320ms cubic-bezier(.22,.8,.24,1); }
+  .tree-panel > ul > li { transition:opacity 140ms ease calc(var(--row) * 40ms); }
+  .tree-panel[data-open='true'] > ul > li { transition:opacity 220ms ease calc(80ms + var(--row) * 40ms); }
+}
+
+@media (max-width:639px) {
+  .portfolio-home { padding-top:48px; }
+  .experience-tree .row-note { display:none; }
+}
+
+/* Sections settle in one after another on a fresh load, not when returning from another page. */
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-entered]) .portfolio-home .portfolio-bio > section { animation:section-arrive 600ms cubic-bezier(.2,.7,.3,1) var(--delay,0ms) backwards; }
+  .portfolio-home .portfolio-bio > section:nth-child(2) { --delay:80ms; }
+  .portfolio-home .portfolio-bio > section:nth-child(3) { --delay:160ms; }
+  .portfolio-home .portfolio-bio > section:nth-child(4) { --delay:240ms; }
+}
+@keyframes section-arrive { from { opacity:0; filter:blur(6px); transform:translateY(6px); } }

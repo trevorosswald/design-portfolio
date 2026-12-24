@@ -67,7 +67,7 @@ body { font-family:var(--font-portfolio-sans); }
 
 body:has(.work-lightbox[open]) { overflow: hidden; }
 
-.identity { padding:0; border:0; background:none; cursor:zoom-in; }
+.identity { padding:0; border:0; background:none; cursor:pointer; }
 @media(prefers-reduced-motion:no-preference) { .portfolio-bio a, .footer-index { transition:background-size 240ms ease; } }
 
 .portfolio { padding-bottom:64px; }
@@ -128,18 +128,6 @@ body:has(.work-lightbox[open]) { overflow: hidden; }
 @media(max-width:700px) {
  .project-actions { margin-top:4px; }
  .portfolio .project-actions .project-action { height:40px; }
-}
-
-/* A design-tool arrow throughout the portfolio; preserve text-selection cursors. */
-@media (hover:hover) and (pointer:fine) {
-  :root { --portfolio-cursor:url('/cursors/design-blue.svg') 7 7; }
-  :root[data-theme='dark'] { --portfolio-cursor:url('/cursors/design-blue.svg') 7 7; }
-  :root body, :root body * { cursor:var(--portfolio-cursor), auto; }
-  :root body :is(a, button, [role='button']) { cursor:var(--portfolio-cursor), pointer; }
-  :root body :is(input, textarea, [contenteditable='true']) { cursor:text; }
-}
-@media (hover:hover) and (pointer:fine) and (prefers-color-scheme:dark) {
-  :root:not([data-theme='light']) { --portfolio-cursor:url('/cursors/design-blue.svg') 7 7; }
 }
 
 /* Case study previews. */

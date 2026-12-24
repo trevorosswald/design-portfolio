@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect } from 'react'
-import { homeNavigation } from './homeNavigation'
 import { usePathname } from 'next/navigation'
 import { playInterfaceSound, prepareAudio } from './interfaceSound'
 
@@ -29,10 +28,6 @@ export default function PortfolioSounds() {
     }
 
     function traversal() {
-      if (homeNavigation.returnSounded) {
-        homeNavigation.returnSounded = false
-        return
-      }
       const next = window.location.pathname
       if (next === pathname) return
       if (next === '/' && pathname.startsWith('/work/')) playInterfaceSound('close')

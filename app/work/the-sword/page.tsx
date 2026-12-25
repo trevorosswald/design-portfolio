@@ -5,6 +5,7 @@ import SwordStory, { swordAppStoreUrl } from '@/components/SwordStory'
 export const metadata: Metadata = {
   title: 'The Sword',
   description: 'Designing, building, and shipping a Scripture reader for iPhone.',
+  robots: { index: false, follow: false },
 }
 
 export default function SwordCaseStudy() {

@@ -50,6 +50,13 @@ Names and titles use `--portfolio-text`, prose `--portfolio-secondary`, and labe
 `--portfolio-dim`. Headings use Title Case. Light and dark follow the system setting
 until the visitor uses the theme toggle.
 
+Case studies have three sizes: mobile up to 639px, tablet up to 1199px, and desktop from
+1200px. The corner radius, spacing, and side margins for each are set once at the top of
+`app/case-study.css`.
+
+The Mainline examples load from the live Mainline site. To try unpublished ones, set
+`NEXT_PUBLIC_MAINLINE_ORIGIN` in `.env.local` to a local Mainline docs server.
+
 ## Media
 
 Images and videos live in `public/work/<project>/`, usually as a light and a dark

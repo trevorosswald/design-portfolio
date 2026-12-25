@@ -2,7 +2,7 @@ import Walkthrough from './Walkthrough'
 import ZellerMakePreview from './ZellerMakePreview'
 
 const wide = '(max-width: 639px) calc(100vw - 48px), 880px'
-const phone = '(max-width: 700px) 240px, 224px'
+const phone = '(max-width: 639px) 240px, 224px'
 
 export default function ZellerMakeStory() {
   return <>

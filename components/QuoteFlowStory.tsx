@@ -2,7 +2,7 @@ import QuoteFlowPreview from './QuoteFlowPreview'
 import Walkthrough from './Walkthrough'
 
 const wide = '(max-width: 639px) calc(100vw - 48px), 880px'
-const phone = '(max-width: 700px) 240px, 224px'
+const phone = '(max-width: 639px) 240px, 224px'
 
 function Screen({ variant }: { variant: Parameters<typeof QuoteFlowPreview>[0]['variant'] }) {
   return <figure className="case-wide-preview"><QuoteFlowPreview variant={variant} sizes={wide} /></figure>

@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 
-const queries = ['(prefers-color-scheme: dark)', '(prefers-reduced-motion: reduce)', '(max-width: 700px)']
+const queries = ['(prefers-color-scheme: dark)', '(prefers-reduced-motion: reduce)', '(max-width: 639px)']
 
 function subscribe(notify: () => void) {
   const lists = queries.map(query => window.matchMedia(query))

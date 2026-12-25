@@ -1,41 +1,45 @@
 /* Every case study. Loaded after portfolio.css in app/layout.tsx. */
-.case-reading { max-width:624px; padding-bottom:80px; }
-.case-reading [id] { scroll-margin-top:72px; }
-/* Titles read like the name above the homepage bio, and sub-titles like its quiet labels. */
-.case-story :is(h1,h2) { margin-bottom:8px; color:var(--portfolio-text); }
-.case-story h3 { color:var(--portfolio-dim); }
-.case-passage { margin-top:64px; }
-.case-passage p:last-child { margin-bottom:0; }
-.case-story .case-passage h3 { margin:40px 0 8px; }
-.case-story .case-passage :is(h2,.case-wide-preview) + h3 { margin-top:0; }
-@media (max-width:639px) { .case-passage { margin-top:56px; } }
+
+/* The defaults for each size. Mobile is up to 639px, tablet up to 1199px, and desktop from 1200px. */
+.case-reading {
+  --gutter:32px;        /* space kept clear on each side of a product screen */
+  --screen-radius:10px;
+  --screen-gap:56px;    /* above and below a product screen */
+  --title-gap:56px;     /* above every title */
+  max-width:624px; padding-bottom:80px;
+}
+@media (max-width:639px) { .case-reading { --gutter:24px; --screen-radius:8px; --screen-gap:40px; --title-gap:48px; } }
+/* The desktop gutter leaves room for the button beside the screens. */
+@media (min-width:1200px) { .case-reading { --gutter:200px; --screen-radius:12px; --screen-gap:64px; --title-gap:64px; } }
+
+/* Every title is the same as the name above the homepage bio. */
+.case-story :is(h1,h2,h3) { margin-bottom:8px; color:var(--portfolio-text); }
+.case-passage, .case-passage h3 { margin-top:var(--title-gap); }
+.case-passage h2 + h3 { margin-top:24px; }
+.case-passage .case-wide-preview + h3 { margin-top:0; }
+.case-passage > p:last-child { margin-bottom:0; }
 
 .case-story :is(.case-steps,.case-rules) { margin:0 0 16px; padding-left:20px; }
 .case-story :is(.case-steps,.case-rules) li { margin-bottom:8px; padding-left:4px; }
 .case-steps { list-style:decimal; }
 .case-rules { list-style:disc; }
 
-/* Back arrow, theme, and prototype button: fixed beside the text on a wide screen, in the page otherwise. */
-.case-rail-top { display:flex; flex-direction:column; align-items:flex-start; }
+/* Back arrow, theme, and button: a row above the title, or fixed beside the page on a desktop. */
+.case-rail-top { display:flex; justify-content:space-between; margin:0 -12px 12px; }
 .case-rail-top .theme-toggle { margin:0; }
-.case-inline-prototype { display:none; width:fit-content; margin-top:16px; }
+.case-rail-prototype { display:none; }
+.case-inline-prototype { width:fit-content; margin-top:16px; }
 @media (prefers-reduced-motion:no-preference) {
   .case-back-arrow svg { transition:transform 140ms ease-out; }
   .case-back-arrow:is(:hover,:focus-visible) svg { transform:translateX(-2px); }
 }
-@media (min-width:1000px) and (min-height:520px) and (pointer:fine) {
-  .case-rail { position:fixed; z-index:3; inset:24px auto 24px 8px; width:fit-content; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none; }
+@media (max-width:1199px), (max-height:519px) { .case-reading { padding-top:max(12px,env(safe-area-inset-top)); } }
+@media (min-width:1200px) and (min-height:520px) {
+  .case-rail { position:fixed; z-index:3; inset:24px auto 24px 8px; display:flex; flex-direction:column; justify-content:space-between; pointer-events:none; }
   .case-rail :is(a,button) { pointer-events:auto; }
-  .case-rail-prototype { margin-left:16px; }
-  .case-reading .case-wide-preview { max-width:calc(100vw - 288px); }
-}
-@media (max-width:999px), (max-height:519px), (pointer:coarse), (pointer:none) {
-  .case-reading { padding-top:max(12px,env(safe-area-inset-top)); }
-  .case-rail { width:fit-content; margin:0 0 20px -12px; }
-  .case-rail-top > button, .case-rail-prototype { display:none; }
-  .case-inline-prototype { display:block; }
-  .case-reading .case-wide-preview { max-width:calc(100vw - 48px); }
-  .case-reading .case-opening + .case-wide-preview { margin-top:24px; }
+  .case-rail-top { flex-direction:column; margin:0; }
+  .case-rail-prototype { display:block; margin-left:16px; }
+  .case-inline-prototype { display:none; }
 }
 
 /* The blue is dark enough for the white label to read at 4.5:1 through the sheen. */
@@ -43,21 +47,21 @@
   --button:#0068d6;
   --button-sheen:light-dark(rgb(255 255 255 / 22%),rgb(255 255 255 / 14%));
   --button-shade:light-dark(rgb(0 0 0 / 4.5%),rgb(0 0 0 / 8%));
-  display:flex; align-items:center; justify-content:center; height:32px; padding:0 12px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center; height:40px; padding:0 12px; border-radius:8px;
   background:linear-gradient(180deg,var(--button-sheen),rgb(255 255 255 / 2%) 48%,var(--button-shade)),var(--button);
   color:#fff; font-weight:500; white-space:nowrap;
   box-shadow:0 4px 8px light-dark(rgb(0 0 0 / 5%),rgb(0 0 0 / 20%)),0 0 4px light-dark(rgb(0 0 0 / 2.5%),rgb(0 0 0 / 10%)),0 1px 1px light-dark(rgb(0 0 0 / 8%),rgb(0 0 0 / 24%));
   transition:background-color 150ms ease;
 }
-@media (max-width:700px) { .prototype-link { height:40px; } }
+@media (min-width:1200px) { .prototype-link { height:32px; } }
 .prototype-link:hover { --button:#005fc4; }
 .prototype-link:active { --button:#0054ae; --button-sheen:rgb(255 255 255 / 6%); box-shadow:0 1px 2px light-dark(rgb(0 0 0 / 5%),rgb(0 0 0 / 14%)); }
 
 /* Product screens float on the page: a hairline edge and a soft, layered shadow. */
-.case-wide-preview { position:relative; left:50%; width:min(880px,calc(100vw - 64px)); margin:64px 0; transform:translateX(-50%); }
+.case-wide-preview { position:relative; left:50%; width:min(880px,calc(100vw - 2 * var(--gutter))); margin:var(--screen-gap) 0; transform:translateX(-50%); }
 .case-wide-preview > * {
   --screen-near:light-dark(rgb(0 0 0 / 5%),rgb(0 0 0 / 40%));
-  border-radius:14px;
+  border-radius:var(--screen-radius);
   box-shadow:0 0 0 1px light-dark(rgb(0 0 0 / 7%),rgb(255 255 255 / 10%)),0 2px 4px var(--screen-near),0 12px 24px -4px var(--screen-near),0 32px 64px -16px light-dark(rgb(20 20 30 / 22%),rgb(0 0 0 / 80%));
 }
 .product-screen, .walkthrough { position:relative; width:100%; aspect-ratio:10/7; overflow:hidden; background:light-dark(#fafafa,#161616); }
@@ -68,27 +72,23 @@
 :root[data-theme='dark'] .product-screen { .on-light { display:none; } .on-dark { display:block; } }
 @media (prefers-color-scheme:dark) { :root:not([data-theme='light']) .product-screen { .on-light { display:none; } .on-dark { display:block; } } }
 
-/* Three phone screens side by side, or in a row that scrolls sideways on a phone. */
-.case-wide-preview.case-mobile-sequence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; width:min(720px,calc(100vw - 64px)); }
-.case-mobile-sequence .product-screen { aspect-ratio:390/844; border-radius:24px; }
-@media (max-width:639px) { .case-wide-preview { width:calc(100vw - 48px); margin-block:56px; } }
-@media (max-width:700px) {
-  .case-wide-preview > * { border-radius:8px; }
+/* Three phone screens side by side, or in a row that scrolls sideways on mobile. */
+.case-mobile-sequence .product-screen { aspect-ratio:390/844; }
+@media (min-width:640px) { .case-wide-preview.case-mobile-sequence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,3vw,32px); max-width:720px; } }
+@media (max-width:639px) {
   /* Full width, with room inside the scroller so the shadows are not cut off. */
-  .case-reading .case-wide-preview.case-mobile-sequence { display:flex; gap:20px; width:100vw; max-width:none; margin-block:32px 16px; padding:24px 24px 64px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:24px; scrollbar-width:none; }
+  .case-wide-preview.case-mobile-sequence { display:flex; gap:16px; width:100vw; margin-block:calc(var(--screen-gap) - 24px) calc(var(--screen-gap) - 88px); padding:24px var(--gutter) 88px; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:var(--gutter); scrollbar-width:none; }
   .case-mobile-sequence .product-screen { flex:0 0 240px; scroll-snap-align:start; }
 }
 
 /* Live Mainline examples: the iframe is the figure, sized by the example inside it. */
 .system-live { margin:24px 0 0; }
 .system-live iframe { width:100%; background:transparent; color-scheme:normal; }
-.case-story .case-passage .system-live + h3 { margin-top:64px; }
-.case-story .case-passage .system-live + p { margin-top:48px; }
-.case-story .case-passage p + h3 { margin-top:48px; }
+.system-live + p { margin-top:var(--title-gap); }
 
 /* Scroll rail: replaces the scrollbar where the page has room beside the screens. */
 .scroll-rail { display:none; }
-@media (min-width:1000px) and (min-height:360px) and (pointer:fine) and (forced-colors:none) {
+@media (min-width:1200px) and (min-height:520px) and (pointer:fine) and (forced-colors:none) {
   html:has(.scroll-rail) { scrollbar-width:none; }
   html:has(.scroll-rail)::-webkit-scrollbar { display:none; }
   .scroll-rail { position:fixed; z-index:5; top:50%; left:8px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; width:36px; height:min(220px,46vh); padding-left:4px; color:var(--portfolio-text); cursor:pointer; touch-action:none; user-select:none; }
@@ -113,7 +113,7 @@
   .sword-story .sword-feature { grid-template-columns:minmax(0,1fr) 220px; column-gap:40px; }
   .sword-story .sword-feature, .sword-story .sword-feature + .case-passage { margin-top:104px; }
 }
-.sword-story .sword-hero { width:min(100%,560px); margin:32px auto 48px; }
+.sword-story .sword-hero { width:min(100%,560px); margin:var(--screen-gap) auto; }
 :is(.sword-duo,.sword-phone) { position:relative; }
 :is(.sword-duo,.sword-phone)::after { content:''; position:absolute; inset:0; pointer-events:none; }
 /* Apple's unfolded landscape frame has a 2853 × 2007 opening at (120, 120). */

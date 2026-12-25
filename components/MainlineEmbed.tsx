@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { usePreviewPreferences } from './previewPreferences'
 
-/** The Mainline site. In development the examples come from the local docs server. */
-const origin = process.env.NODE_ENV === 'development' ? 'http://localhost:4200' : 'https://mainline-ui.vercel.app'
+/** The Mainline site. To try unpublished examples, set this to a local docs server in .env.local. */
+const origin = process.env.NEXT_PUBLIC_MAINLINE_ORIGIN ?? 'https://mainline-ui.vercel.app'
 
 const subscribeNever = () => () => {}
 

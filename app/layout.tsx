@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: { default: 'Trevor Osswald', template: '%s — Trevor Osswald' },
   description: 'Lead product designer at MyCarrier, based in Austin, Texas. Previously at Experian Health and Bushel. Founder of The Sword.',
   openGraph: { type: 'website', siteName: 'Trevor Osswald' },
-  twitter: { card: 'summary', creator: '@trevorosswald' },
+  twitter: { card: 'summary_large_image', creator: '@trevorosswald' },
 }
 
 export default function RootLayout({

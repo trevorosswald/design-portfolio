@@ -17,14 +17,11 @@ img, video { max-width:100%; height:auto; }
   --portfolio-text:light-dark(#000,#ededed);
   --portfolio-secondary:light-dark(#525252,#b4b4b4);
   --portfolio-dim:light-dark(#6e6e6e,#8a8a8a);
-
-  --font-portfolio-sans:'Geist Variable',Helvetica,Arial,sans-serif;
-  --font-portfolio-mono:'Geist Mono Variable',monospace;
-  --type-index:14px/23px;
-  --type-reading:15px/25px;
 }
 :root[data-theme='dark'] { color-scheme:dark; }
 @media (prefers-color-scheme:dark) { :root:not([data-theme='light']) { color-scheme:dark; } }
 
 html { background:var(--portfolio-background); -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-body { margin:0; background:var(--portfolio-background); color:var(--portfolio-text); font:400 14px/20px var(--font-portfolio-sans); -webkit-font-smoothing:antialiased; }
+/* One font, size, and weight for all text (buttons are medium). Hierarchy comes from the three text colors and spacing. */
+h1, h2, h3 { font:inherit; }
+body { margin:0; background:var(--portfolio-background); color:var(--portfolio-text); font:400 14px/23px 'Geist Variable',Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; }

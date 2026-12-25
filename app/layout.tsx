@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import '@fontsource-variable/geist'
-import '@fontsource-variable/geist-mono'
 import PortfolioSounds from '@/components/PortfolioSounds'
 import './globals.css'
 import './portfolio.css'

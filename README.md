@@ -40,17 +40,18 @@ links The Sword and Zeller Make to their live sites, not to their case studies.
 
 ## Styles
 
-- `app/globals.css`: the reset, colors for both themes, fonts, and type sizes.
+- `app/globals.css`: the reset, colors for both themes, and the one type style.
 - `app/portfolio.css`: the page column, header, text links, portrait, and footer.
 - `app/home.css`: the homepage rows and experience tree.
 - `app/case-study.css`: the case study layout, product screens, and prototype button.
 
-Type is set in Geist, with Geist Mono for case study section titles. Headings use Title
-Case. Light and dark follow the system setting until the visitor uses the theme
-toggle.
+Text is set in Geist at one size and weight; only the prototype button is medium.
+Names and titles use `--portfolio-text`, prose `--portfolio-secondary`, and labels
+`--portfolio-dim`. Headings use Title Case. Light and dark follow the system setting
+until the visitor uses the theme toggle.
 
 ## Media
 
 Images and videos live in `public/work/<project>/`, usually as a light and a dark
-version. Quote Flow screenshots are lossless WebP. Many file names are assembled in code from the theme, so searching for a
-full file name may not find where it is used.
+version. Quote Flow screenshots are lossless WebP. Many file names are assembled in
+code from the theme, so searching for a full file name may not find where it is used.

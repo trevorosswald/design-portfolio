@@ -1,12 +1,11 @@
 /* Shared by every page: the column, header, text links, footer, and portrait. */
 .portfolio { width:100%; max-width:464px; min-height:100dvh; margin:0 auto; padding:44px 32px 64px; }
 .portfolio :is(a,button,[tabindex]):focus-visible { outline:2px solid var(--portfolio-text); outline-offset:4px; }
-.portfolio h2 { margin:0 0 16px; font:500 13px/20px var(--font-portfolio-mono); color:var(--portfolio-dim); }
 .portfolio-header { display:flex; align-items:center; justify-content:space-between; }
 @media (max-width:639px) { .portfolio { padding:24px 24px 64px; } }
 
-.portfolio-bio { font:400 var(--type-reading) var(--font-portfolio-sans); color:var(--portfolio-secondary); }
-.portfolio-bio p { margin:0 0 24px; }
+.portfolio-bio { color:var(--portfolio-secondary); }
+.portfolio-bio p { margin:0 0 16px; }
 .portfolio-bio p:last-child { margin-bottom:0; }
 
 /* Text links: a faint underline that fills in from the left. */
@@ -53,7 +52,7 @@ body:has(.portrait-lightbox[open]) { overflow:hidden; }
 @keyframes portrait-undim { from { opacity:1; } to { opacity:0; } }
 
 /* Footer: Austin time with a running horse, and the page's Markdown copy. */
-.portfolio-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:64px; color:var(--portfolio-dim); font:400 var(--type-index) var(--font-portfolio-sans); font-variant-numeric:tabular-nums; }
+.portfolio-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:64px; color:var(--portfolio-dim); font-variant-numeric:tabular-nums; }
 .footer-index { position:relative; }
 .footer-index::before { content:''; position:absolute; inset:-10px -8px; }
 .footer-clock { display:inline-flex; align-items:center; gap:6px; }

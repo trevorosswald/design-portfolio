@@ -14,23 +14,23 @@ export default function DesignSystemStory() {
       <p>Every component started in Figma, where its sizes, colors, and states are set as variables. In code those became tokens with the same names, so a decision made in Figma has exactly one place to land.</p>
       <p>Nothing in this section is a screenshot. Each example below is the real component, running live from the Mainline site, with the code that produces it underneath. They follow this page&rsquo;s light and dark theme.</p>
 
-      <h3 className="system-title">Buttons</h3>
+      <h3>Buttons</h3>
       <p>Three sizes, each set by one attribute. Height, padding, and type size all come from tokens, so a button is never sized by hand.</p>
       <MainlineEmbed name="button" title="Live Mainline buttons with their code" height={395} />
 
-      <h3 className="system-title">Tabs</h3>
+      <h3>Tabs</h3>
       <p>Click through them. The selected tab is medium weight and the rest are regular. That is a rule from Figma: weight means selected, never hovered.</p>
       <MainlineEmbed name="tabs" title="Live Mainline tabs with their code" height={407} />
 
-      <h3 className="system-title">Multi-Select Filter</h3>
+      <h3>Multi-Select Filter</h3>
       <p>The most involved component in the system. Open it and check a few options. The field shows names for one or two choices and a count for three or more, and Select All shows a dash when only some are chosen.</p>
       <MainlineEmbed name="multi-select" title="A live Mainline multi-select filter with its code" height={407} />
 
-      <h3 className="system-title">Tooltip</h3>
+      <h3>Tooltip</h3>
       <p>Hover the button. A tooltip is one attribute on any element, and the component works out where to sit.</p>
       <MainlineEmbed name="tooltip" title="A live Mainline tooltip with its code" height={407} />
 
-      <h3 className="system-title">Skeleton</h3>
+      <h3>Skeleton</h3>
       <p>Placeholders that hold the place of content while it loads, so the layout does not jump when the real thing arrives.</p>
       <MainlineEmbed name="skeleton" title="Live Mainline loading skeletons with their code" height={407} />
 
@@ -63,7 +63,7 @@ export default function DesignSystemStory() {
       </ol>
       <p>The third step is where the design happens. The AI is fast at auditing and building, and it is often wrong about what is good. Several components took repeated passes before I accepted them.</p>
 
-      <h3 className="system-title">The Multi-Select Filter</h3>
+      <h3>The Multi-Select Filter</h3>
       <p>This one filter took about a hundred messages. Where does Select All sit, and does it scroll with the list? What does the field show once three options are chosen? What happens when the user types? Each answer became a drawn example, so the page now shows every state an engineer or an agent will meet.</p>
       <p>Some answers became standards. The divider under Select All was briefly a property that could be switched off. It is not a choice, so the property was removed.</p>
     </section>

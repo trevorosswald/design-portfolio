@@ -11,7 +11,7 @@
 .index-row { display:flex; align-items:center; gap:10px; height:var(--row-height); margin-inline:-8px; padding-inline:8px; border-radius:6px; white-space:nowrap; }
 .row-title { flex-shrink:0; color:var(--portfolio-text); }
 .row-note { min-width:0; overflow:hidden; text-overflow:ellipsis; color:var(--portfolio-dim); }
-.row-arrow { flex-shrink:0; margin-left:-7px; color:var(--portfolio-text); }
+.row-arrow { flex-shrink:0; margin-left:-7px; color:var(--portfolio-secondary); }
 @media (prefers-reduced-motion:no-preference) {
   .row-arrow { transition:transform 140ms ease-out; }
   .index-row:is(:hover,:focus-visible) .row-arrow { transform:translate(1.5px,-1.5px); }

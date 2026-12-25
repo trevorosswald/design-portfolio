@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { useLayoutEffect } from 'react'
-import { LinkButton } from './Button'
 import PortfolioTheme from './PortfolioTheme'
+import PrototypeLink from './PrototypeLink'
 
 export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: { title: string; prototypeUrl: string; actionLabel: string }) {
   useLayoutEffect(() => {
@@ -18,8 +18,6 @@ export default function CaseReadingTools({ title, prototypeUrl, actionLabel }: {
       </Link>
       <PortfolioTheme />
     </div>
-    <div className="project-actions case-rail-prototype">
-      <LinkButton className="project-action" href={prototypeUrl} target="_blank" rel="noopener noreferrer">{actionLabel}</LinkButton>
-    </div>
+    <div className="case-rail-prototype"><PrototypeLink href={prototypeUrl}>{actionLabel}</PrototypeLink></div>
   </aside>
 }

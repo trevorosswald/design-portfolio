@@ -1,33 +1,30 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Reset. */
+*, ::before, ::after { box-sizing:border-box; }
+h1, h2, h3, p, figure, ul, ol { margin:0; }
+ul, ol { padding:0; list-style:none; }
+a { color:inherit; text-decoration:inherit; -webkit-tap-highlight-color:transparent; }
+button { margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+img, svg, video, iframe { display:block; border:0; }
+img, video { max-width:100%; height:auto; }
 
+/* Colors are written light first, then dark. The theme only switches color-scheme. */
 :root {
-  --portfolio-background: #fafafa;
-  --portfolio-text: #000;
-  --portfolio-link-underline: rgba(0, 0, 0, 0.18);
-}
+  color-scheme:light;
+  --portfolio-background:light-dark(#fafafa,#0f0f0f);
+  --portfolio-hover:light-dark(#f2f2f2,#1c1c1c);
+  --portfolio-link-underline:light-dark(rgb(0 0 0 / 18%),rgb(237 237 237 / 22%));
+  /* Three text levels: names use --portfolio-text, prose --portfolio-secondary, labels and dates --portfolio-dim. */
+  --portfolio-text:light-dark(#000,#ededed);
+  --portfolio-secondary:light-dark(#525252,#b4b4b4);
+  --portfolio-dim:light-dark(#6e6e6e,#8a8a8a);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --portfolio-background: #0f0f0f;
-    --portfolio-text: #ededed;
-    --portfolio-link-underline: rgba(237, 237, 237, 0.22);
-  }
+  --font-portfolio-sans:'Geist Variable',Helvetica,Arial,sans-serif;
+  --font-portfolio-mono:'Geist Mono Variable',monospace;
+  --type-index:14px/23px;
+  --type-reading:15px/25px;
 }
+:root[data-theme='dark'] { color-scheme:dark; }
+@media (prefers-color-scheme:dark) { :root:not([data-theme='light']) { color-scheme:dark; } }
 
-body {
-  margin: 0;
-  background: var(--portfolio-background);
-  color: var(--portfolio-text);
-  font-family: Helvetica, 'Helvetica Neue', Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: calc(20 / 14);
-  -webkit-font-smoothing: antialiased;
-}
-
-html {
-  color-scheme: light dark;
-  background: var(--portfolio-background);
-}
+html { background:var(--portfolio-background); -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+body { margin:0; background:var(--portfolio-background); color:var(--portfolio-text); font:400 14px/20px var(--font-portfolio-sans); -webkit-font-smoothing:antialiased; }

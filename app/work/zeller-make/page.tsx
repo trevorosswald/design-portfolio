@@ -3,7 +3,7 @@ import CaseStudyPage from '@/components/CaseStudyPage'
 import ZellerMakeStory from '@/components/ZellerMakeStory'
 
 export const metadata: Metadata = {
-  title: 'Zeller Make — Trevor Osswald',
+  title: 'Zeller Make',
   description: 'Designing and building a shoe-creation canvas for Zellerfeld, from an editable foundation to guided shaping and contextual feedback.',
   robots: { index: false, follow: false },
 }

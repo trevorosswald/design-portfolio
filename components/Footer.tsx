@@ -22,7 +22,7 @@ function AustinClock() {
 }
 
 export default function Footer({ markdownHref = '/index.md' }: { markdownHref?: string }) {
-  return <footer id="elsewhere" className="portfolio-footer portfolio-section">
+  return <footer className="portfolio-footer">
     <span className="footer-clock"><AustinClock /><span className="footer-horse" aria-hidden="true" /></span>
     <a className="footer-index" href={markdownHref}>{markdownHref.split('/').pop()}</a>
   </footer>

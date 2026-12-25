@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { usePreviewPreferences } from './ProjectMotionPreview'
+import { usePreviewPreferences } from './previewPreferences'
 
 /** The Mainline site. In development the examples come from the local docs server. */
 const origin = process.env.NODE_ENV === 'development' ? 'http://localhost:4200' : 'https://mainline-ui.vercel.app'

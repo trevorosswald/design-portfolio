@@ -95,3 +95,5 @@ The Figma library is in daily use by product, design, and engineering. Playbook 
 Building alone with AI is fast enough that it is easy to skip the people who have to live with the result. The second system is slower and better because engineering owns half of it.
 
 Writing for an agent also turned out to be writing for everyone. A rule precise enough for a model to follow is one a new engineer or a product manager can follow too.
+
+[View the illustrated case study](/work/design-system) · [Portfolio index](/index.md)

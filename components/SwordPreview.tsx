@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { usePreviewPreferences } from './ProjectMotionPreview'
+import { usePreviewPreferences } from './previewPreferences'
 
 type ScreenVideoProps = {
   source: string

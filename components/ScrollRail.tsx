@@ -4,64 +4,61 @@ import { useEffect, useState, type KeyboardEvent, type PointerEvent } from 'reac
 
 const tickCount = 21
 
-function scrollRange(element: Element) {
-  return element.scrollHeight - element.clientHeight
+function scrollRange() {
+  const page = document.documentElement
+  return page.scrollHeight - page.clientHeight
 }
 
-export default function ScrollRail({ regionId }: { regionId?: string }) {
-  function scrollElement() {
-    return regionId ? document.getElementById(regionId)! : document.documentElement
-  }
+function scrollTo(top: number) {
+  window.scrollTo({ top, behavior: 'instant' })
+}
 
+/** A quiet scrollbar for case studies: 21 ticks that can be dragged or moved with the keyboard. */
+export default function ScrollRail() {
   const [percent, setPercent] = useState<number | null>(null)
 
   useEffect(() => {
-    const element = regionId ? document.getElementById(regionId) : document.documentElement
-    if (!element) return
-    const scrollEvents = regionId ? element : window
     function sync() {
-      const range = scrollRange(element!)
-      setPercent(range > 0 ? Math.round(100 * Math.min(1, Math.max(0, element!.scrollTop / range))) : null)
+      const range = scrollRange()
+      setPercent(range > 0 ? Math.round(100 * Math.min(1, Math.max(0, window.scrollY / range))) : null)
     }
     const observer = new ResizeObserver(sync)
-    observer.observe(element)
-    observer.observe(regionId ? element.firstElementChild ?? element : document.body)
-    scrollEvents.addEventListener('scroll', sync, { passive: true })
+    observer.observe(document.documentElement)
+    observer.observe(document.body)
+    window.addEventListener('scroll', sync, { passive: true })
     window.addEventListener('resize', sync)
     window.addEventListener('pageshow', sync)
     return () => {
       observer.disconnect()
-      scrollEvents.removeEventListener('scroll', sync)
+      window.removeEventListener('scroll', sync)
       window.removeEventListener('resize', sync)
       window.removeEventListener('pageshow', sync)
     }
-  }, [regionId])
+  }, [])
 
   function seek(event: PointerEvent<HTMLDivElement>) {
     const bounds = event.currentTarget.getBoundingClientRect()
-    const progress = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height))
-    const element = scrollElement()
-    element.scrollTo({ top: progress * scrollRange(element), behavior: 'instant' })
+    scrollTo(scrollRange() * Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height)))
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    const element = scrollElement()
-    const y = element.scrollTop
+    const y = window.scrollY
+    const page = document.documentElement.clientHeight
     const targets: Record<string, number> = {
       ArrowUp: y - 40, ArrowDown: y + 40,
-      PageUp: y - element.clientHeight, PageDown: y + element.clientHeight,
-      Home: 0, End: scrollRange(element),
+      PageUp: y - page, PageDown: y + page,
+      Home: 0, End: scrollRange(),
     }
     if (event.key in targets) {
       event.preventDefault()
-      element.scrollTo({ top: targets[event.key], behavior: 'instant' })
+      scrollTo(targets[event.key])
     }
   }
 
   if (percent === null) return null
   const active = Math.round(percent * (tickCount - 1) / 100)
-  return <div className="scroll-rail" role="scrollbar" aria-label={regionId ? 'Case study scroll position' : 'Page scroll position'}
-    aria-controls={regionId ?? 'portfolio-document'} aria-orientation="vertical" aria-valuemin={0}
+  return <div className="scroll-rail" role="scrollbar" aria-label="Page scroll position"
+    aria-controls="portfolio-document" aria-orientation="vertical" aria-valuemin={0}
     aria-valuemax={100} aria-valuenow={percent} aria-valuetext={percent + '%'} tabIndex={0}
     onKeyDown={onKeyDown}
     onPointerDown={event => {

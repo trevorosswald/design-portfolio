@@ -17,10 +17,10 @@ const previews = {
   bookedDocuments: { file: 'booked-documents', alt: 'Shipment Scheduled page scrolled to the document buttons, the bill of lading preview, the insurance offer, and the fulfillment guide' },
 } satisfies Record<string, Preview>
 
-export default function QuoteFlowPreview({ sizes = '(max-width: 639px) calc(100vw - 48px), 540px', priority = false, variant = 'card' }: { sizes?: string; priority?: boolean; variant?: keyof typeof previews }) {
+export default function QuoteFlowPreview({ variant, sizes, fetchPriority }: { variant: keyof typeof previews; sizes: string; fetchPriority?: 'high' }) {
   const preview: Preview = previews[variant]
   const [width, height] = preview.phone ? [1170, 2532] : [2400, 1680]
-  return <div className="quote-preview" data-phone={preview.phone || undefined}>
-    {(['light', 'dark'] as const).map(theme => <Image key={theme} className={`quote-${theme}`} src={`/work/quote-flow/${preview.file}-${theme}.png`} width={width} height={height} alt={preview.alt} sizes={sizes} unoptimized priority={priority} />)}
+  return <div className="product-screen">
+    {(['light', 'dark'] as const).map(theme => <Image key={theme} className={`on-${theme}`} src={`/work/quote-flow/${preview.file}-${theme}.webp`} width={width} height={height} alt={preview.alt} sizes={sizes} unoptimized fetchPriority={fetchPriority} />)}
   </div>
 }

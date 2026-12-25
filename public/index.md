@@ -8,7 +8,7 @@ I lead design at [MyCarrier](https://go.mycarrier.io/), where we’re making fre
 
 - MyCarrier — Lead Product Designer, March 2026–present
 - Experian Health — Product Designer, December 2023–March 2026
-- Bushel Powered — Product Designer, November 2021–September 2023
+- Bushel — Product Designer, November 2021–September 2023
 
 ## Case Studies
 

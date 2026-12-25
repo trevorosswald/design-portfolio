@@ -10,9 +10,9 @@ const previews = {
   demo: { file: 'demo', suffix: '', width: 2400, height: 1680, alt: 'Zeller Make canvas showing the shoe and last in side view with silhouette controls' },
 }
 
-export default function ZellerMakePreview({ sizes = '(max-width: 639px) calc(100vw - 48px), 540px', priority = false, variant }: { sizes?: string; priority?: boolean; variant: keyof typeof previews }) {
+export default function ZellerMakePreview({ variant, sizes, fetchPriority }: { variant: keyof typeof previews; sizes: string; fetchPriority?: 'high' }) {
   const preview = previews[variant]
-  return <div className="zeller-preview">
-    {(['light', 'dark'] as const).map(theme => <Image key={theme} className={`zeller-${theme}`} src={`/work/zeller-make/${preview.file}-${theme}${preview.suffix}.png`} width={preview.width} height={preview.height} alt={preview.alt} sizes={sizes} priority={priority} />)}
+  return <div className="product-screen">
+    {(['light', 'dark'] as const).map(theme => <Image key={theme} className={`on-${theme}`} src={`/work/zeller-make/${preview.file}-${theme}${preview.suffix}.png`} width={preview.width} height={preview.height} alt={preview.alt} sizes={sizes} fetchPriority={fetchPriority} />)}
   </div>
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePreviewPreferences } from './ProjectMotionPreview'
+import { usePreviewPreferences } from './previewPreferences'
 import { SwordScreenVideo } from './SwordPreview'
 
 const previews = {

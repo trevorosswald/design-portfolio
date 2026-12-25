@@ -3,7 +3,7 @@ import CaseStudyPage from '@/components/CaseStudyPage'
 import DesignSystemStory from '@/components/DesignSystemStory'
 
 export const metadata: Metadata = {
-  title: 'MyCarrier Design System — Trevor Osswald',
+  title: 'MyCarrier Design System',
   description: 'Building MyCarrier’s design system twice: once alone in code, then with engineering, written so people and AI agents build from the same rules.',
   robots: { index: false, follow: false },
 }

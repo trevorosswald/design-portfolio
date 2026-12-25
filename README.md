@@ -1,7 +1,7 @@
 # Trevor Osswald — Design Portfolio
 
 A design portfolio built with Next.js (App Router), React, TypeScript, and
-Tailwind CSS. The homepage has a short bio, an experience timeline, and lists of
+plain CSS. The homepage has a short bio, an experience timeline, and lists of
 case studies and personal projects.
 
 ## Development
@@ -32,16 +32,18 @@ npm start
 | `/work/design-system` | `app/work/design-system/page.tsx` | `components/DesignSystemStory.tsx` | `public/work/design-system.md` |
 | `/work/zeller-make` | `app/work/zeller-make/page.tsx` | `components/ZellerMakeStory.tsx` | `public/work/zeller-make.md` |
 | `/work/the-sword` | `app/work/the-sword/page.tsx` | `components/SwordStory.tsx` | `public/work/the-sword.md` |
+| Any other address | `app/not-found.tsx` | | |
 
 The Markdown copies are written by hand, so update them along with the page.
-`components/CaseStudyPage.tsx` is the shared layout for every case study.
+`components/CaseStudyPage.tsx` is the shared layout for every case study. The homepage
+links The Sword and Zeller Make to their live sites, not to their case studies.
 
 ## Styles
 
-- `app/globals.css`: Tailwind, page colors, and base text.
-- `app/portfolio.css`: fonts, themes, the page header, buttons, and footer.
+- `app/globals.css`: the reset, colors for both themes, fonts, and type sizes.
+- `app/portfolio.css`: the page column, header, text links, portrait, and footer.
 - `app/home.css`: the homepage rows and experience tree.
-- `app/case-study.css`: the case study reading layout.
+- `app/case-study.css`: the case study layout, product screens, and prototype button.
 
 Type is set in Geist, with Geist Mono for case study section titles. Headings use Title
 Case. Light and dark follow the system setting until the visitor uses the theme
@@ -50,5 +52,5 @@ toggle.
 ## Media
 
 Images and videos live in `public/work/<project>/`, usually as a light and a dark
-version. Many file names are assembled in code from the theme, so searching for a
+version. Quote Flow screenshots are lossless WebP. Many file names are assembled in code from the theme, so searching for a
 full file name may not find where it is used.

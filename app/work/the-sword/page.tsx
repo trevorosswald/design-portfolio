@@ -3,7 +3,7 @@ import CaseStudyPage from '@/components/CaseStudyPage'
 import SwordStory, { swordAppStoreUrl } from '@/components/SwordStory'
 
 export const metadata: Metadata = {
-  title: 'The Sword — Trevor Osswald',
+  title: 'The Sword',
   description: 'Designing, building, and shipping a Scripture reader for iPhone.',
 }
 

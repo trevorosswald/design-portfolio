@@ -3,7 +3,7 @@ import CaseStudyPage from '@/components/CaseStudyPage'
 import QuoteFlowStory from '@/components/QuoteFlowStory'
 
 export const metadata: Metadata = {
-  title: 'MyCarrier Quote Flow — Trevor Osswald',
+  title: 'MyCarrier Quote Flow',
   description: 'Redesigning how shippers quote, compare, and book LTL freight at MyCarrier, prototyped in code with user testing built in.',
   robots: { index: false, follow: false },
 }

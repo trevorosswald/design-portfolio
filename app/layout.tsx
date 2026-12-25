@@ -9,8 +9,11 @@ import './case-study.css'
 import './home.css'
 
 export const metadata: Metadata = {
-  title: 'Trevor Osswald',
-  description: 'Lead product designer at MyCarrier, based in Austin, Texas. Previously at Experian Health and Bushel Powered. Founder of The Sword.',
+  metadataBase: new URL('https://www.trevorosswald.com'),
+  title: { default: 'Trevor Osswald', template: '%s — Trevor Osswald' },
+  description: 'Lead product designer at MyCarrier, based in Austin, Texas. Previously at Experian Health and Bushel. Founder of The Sword.',
+  openGraph: { type: 'website', siteName: 'Trevor Osswald' },
+  twitter: { card: 'summary', creator: '@trevorosswald' },
 }
 
 export default function RootLayout({

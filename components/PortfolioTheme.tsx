@@ -27,7 +27,7 @@ export default function PortfolioTheme() {
   const dark = useSyncExternalStore(subscribe, readDark, () => false)
   const maskId = useId()
   return <button className="theme-toggle" type="button" aria-label={`Switch to ${dark ? 'light' : 'dark'} theme`} aria-pressed={dark} data-click-sound={dark ? 'open' : 'close'} onClick={() => {
-    const value = dark ? 'light' : 'dark'
+    const value = readDark() ? 'light' : 'dark'
     document.documentElement.dataset.theme = value
     try { localStorage.setItem(key, value) } catch { /* Keep the choice for this visit. */ }
     window.dispatchEvent(new Event('portfolio-theme-change'))

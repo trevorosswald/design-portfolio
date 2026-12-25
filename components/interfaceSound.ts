@@ -1,4 +1,4 @@
-type InterfaceSound = 'open' | 'close' | 'copy'
+type InterfaceSound = 'open' | 'close'
 
 let audio: AudioContext | undefined
 export function prepareAudio() {
@@ -15,24 +15,6 @@ export function playInterfaceSound(kind: InterfaceSound) {
 }
 
 function playTone(audio: AudioContext, kind: InterfaceSound) {
-  if (kind === 'copy') {
-    const now = audio.currentTime + .01
-    for (const [offset, frequency] of [[0, 660], [.055, 880]]) {
-      const start = now + offset
-      const tone = audio.createOscillator()
-      const envelope = audio.createGain()
-      tone.frequency.value = frequency
-      envelope.gain.setValueAtTime(.0001, start)
-      envelope.gain.exponentialRampToValueAtTime(.16, start + .004)
-      envelope.gain.exponentialRampToValueAtTime(.0001, start + .06)
-      tone.connect(envelope)
-      envelope.connect(audio.destination)
-      tone.onended = () => { tone.disconnect(); envelope.disconnect() }
-      tone.start(start)
-      tone.stop(start + .065)
-    }
-    return
-  }
   const opening = kind === 'open'
   const decay = opening ? .09 : .08
   const duration = .002 + decay + (opening ? .03 : .025)

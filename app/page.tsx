@@ -10,7 +10,7 @@ const caseStudies = [
   { href: '/work/design-system', title: 'MyCarrier Design System', note: 'Component Library' },
 ]
 
-const personalProjects = [
+const independentProducts = [
   { href: 'https://www.thesword.app/', title: 'The Sword', note: 'Audio Bible' },
   { href: 'https://zeller-make.vercel.app/', title: 'Zeller Make', note: '3D Shoe Editor' },
 ]
@@ -39,10 +39,10 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="index-section" aria-labelledby="projects-title">
-        <h2 id="projects-title">Personal Projects</h2>
+      <section className="index-section" aria-labelledby="products-title">
+        <h2 id="products-title">Independent Products</h2>
         <ul className="index-list">
-          {personalProjects.map(project => <li key={project.href}><ProjectLink {...project} /></li>)}
+          {independentProducts.map(product => <li key={product.href}><ProjectLink {...product} /></li>)}
         </ul>
       </section>
     </main>

@@ -15,7 +15,7 @@ I lead design at [MyCarrier](https://go.mycarrier.io/), where we’re making fre
 - [MyCarrier Quote Flow](/work/quote-flow) — a four-step freight booking flow I redesigned and prototyped. The post-booking page is live, and the first three steps are in development. [Try the prototype](https://mycarrier-quote-flow.vercel.app/). [Read in Markdown](/work/quote-flow.md).
 - [MyCarrier Design System](/work/design-system) — the components and rules that product, design, and engineering build from, mostly through AI. I built it twice: first alone in code, then with the head of front end. [View Mainline](https://mainline-ui.vercel.app/). [Read in Markdown](/work/design-system.md).
 
-## Personal Projects
+## Independent Products
 
 - [The Sword](https://www.thesword.app/) — designing and shipping a Scripture reader for iPhone.
 - [Zeller Make](https://zeller-make.vercel.app/) — a browser-based shoe editor I designed, built, and delivered to Zellerfeld with its source code.

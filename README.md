@@ -2,7 +2,7 @@
 
 A design portfolio built with Next.js (App Router), React, TypeScript, and
 plain CSS. The homepage has a short bio, an experience timeline, and lists of
-case studies and personal projects.
+case studies and independent products.
 
 ## Development
 
